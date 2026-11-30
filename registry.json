@@ -382,6 +382,19 @@
       "thumbnail": null,
       "createdAt": "2026-11-20 23:01:17",
       "updatedAt": "2026-11-20 23:01:17"
+    },
+    {
+      "title": "坦克大战",
+      "description": "FC 经典《坦克大战》网页复刻：13 关地形、砖墙可逐格打穿、钢墙/草地/河流、4 种敌方 AI 坦克、基地保护与道具升级，键盘 + 虚拟摇杆双端可玩。",
+      "url": "examples/battle-city/index.html",
+      "category": "game",
+      "emoji": "🪖",
+      "tags": ["game","canvas","tank","battle-city","坦克大战","FC","复古","移动端"],
+      "status": "stable",
+      "pinned": false,
+      "thumbnail": null,
+      "createdAt": "2026-11-30 00:51:16",
+      "updatedAt": "2026-11-30 01:45:00"
     }
   ]
 }
