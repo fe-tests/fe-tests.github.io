@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!--
+  植物大战僵尸（pvz）· 页面入口
+  创建：2026-12-19 18:56:00 · 由 tools/new-page.js 生成（--split：是）
+  文档：README.md（玩法与用法）· docs/design.md（设计）· docs/devlog.md（开发过程）
+  依赖：无第三方运行时库（原生 HTML/CSS/JS + Canvas 2D）。
+        素材来自 studyzy/pvzjs 仓库（PopCap 原版提取，个人学习/非商业用途），
+        位于 ./assets/（音频、卡片图标）与 ./assets/sprites/（GIF 烘焙帧条，tools/bake-sprites.mjs 生成）。
+  路径约定：返回门户 href="/"；顶级共享资源 ../../assets/...；页面自身文件 ./js/... ./css/...
+  已拆分：入口只留骨架与样式，逻辑在 ./js/*.js（ES module，需 HTTP 访问，不能 file:// 直开）
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>植物大战僵尸</title>
+<link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+<a class="back" href="/">← 返回首页</a>
+<div id="stage">
+  <canvas id="game" width="900" height="600"></canvas>
+  <div id="topbtns">
+    <button id="btn-pause" class="iconbtn hidden" title="暂停 (Esc)">⏸</button>
+    <button id="btn-mute" class="iconbtn" title="静音 (M)">🔊</button>
+  </div>
+  <div id="overlay" class="hidden"></div>
+</div>
+<p class="hint">点卡片选植物 → 点格子种植 · 点阳光收集 · 铲子/🪏 移除 · Esc 暂停 · M 静音 · 数字键 1-0 选卡</p>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

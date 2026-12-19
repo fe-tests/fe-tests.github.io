@@ -395,6 +395,19 @@
       "thumbnail": null,
       "createdAt": "2026-11-30 00:51:16",
       "updatedAt": "2026-11-30 01:45:00"
+    },
+    {
+      "title": "植物大战僵尸",
+      "description": "网页版 PvZ 移植：白天关卡塔防，10 种植物 5 种僵尸 5 关递进",
+      "url": "examples/pvz/index.html",
+      "category": "game",
+      "emoji": "🌻",
+      "tags": ["game","canvas","tower-defense","pvz"],
+      "status": "experimental",
+      "pinned": false,
+      "thumbnail": null,
+      "createdAt": "2026-12-19 18:56:00",
+      "updatedAt": "2026-12-19 18:56:00"
     }
   ]
 }
