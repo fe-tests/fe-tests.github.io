@@ -24,7 +24,8 @@ const FFMPEG = process.env.FFMPEG || 'ffmpeg';
 
 /* 动画映射：manifest 名 → { dir: images/ 下目录, gifs: 候选文件名, fps } */
 const ANIMS = {
-  'plant-sunflower':   { dir: 'Plants/SunFlower',   gifs: ['SunFlower.gif', '0.gif'], fps: 5 },
+  // SunFlower.gif 是「上下两段」文件（73×148 = 两个 73×74 变体叠放）；单段待机动画在 SunFlower1.gif
+  'plant-sunflower':   { dir: 'Plants/SunFlower',   gifs: ['SunFlower1.gif', '0.gif'], fps: 5 },
   'plant-peashooter':  { dir: 'Plants/Peashooter',  gifs: ['Peashooter.gif', '0.gif'], fps: 6 },
   'plant-wallnut':     { dir: 'Plants/WallNut',     gifs: ['WallNut.gif', '0.gif'], fps: 4 },
   'plant-snowpea':     { dir: 'Plants/SnowPea',     gifs: ['SnowPea.gif', '0.gif'], fps: 6 },
@@ -49,7 +50,8 @@ const ANIMS = {
   'zombie-flag-eat':   { dir: 'Zombies/FlagZombie',       gifs: ['FlagZombieAttack.gif'], fps: 8 },
 };
 
-/* 卡片图标：manifest 名 → images/Card 下候选 PNG */
+/* 卡片图标：源 PNG 是「上彩色 / 下灰色」两态叠放（100×120 = 2×60），
+ * 烘焙时裁成 card-X（彩色）与 card-X-gray（灰色，冷却/买不起时用，原版种子栏就是这两态）。 */
 const CARDS = {
   'card-sunflower':   ['Plants/SunFlower.png', 'Plants/Sunflower.png'],
   'card-peashooter':  ['Plants/Peashooter.png'],
@@ -107,8 +109,13 @@ for (const [name, cands] of Object.entries(CARDS)) {
     if (fs.existsSync(p)) { src = p; break; }
   }
   if (!src) { console.warn(`[skip] ${name}: Card/ 未找到 ${cands.join(' / ')}`); skipped++; continue; }
-  fs.copyFileSync(src, path.join(OUT, `${name}.png`));
+  // 裁上半（彩色）与下半（灰色）
+  const top = path.join(OUT, `${name}.png`);
+  const gray = path.join(OUT, `${name}-gray.png`);
+  ffmpeg(['-y', '-i', src, '-vf', 'crop=iw:ih/2:0:0', top]);
+  ffmpeg(['-y', '-i', src, '-vf', 'crop=iw:ih/2:0:ih/2', gray]);
   manifest[name] = { file: `${name}.png`, fps: 1, frames: 1 };
+  manifest[`${name}-gray`] = { file: `${name}-gray.png`, fps: 1, frames: 1 };
   baked++;
 }
 

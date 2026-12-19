@@ -111,11 +111,12 @@ export function createRenderer(canvas, sprites) {
       ctx.strokeStyle = s.selected === type ? '#3f7d20' : '#9a7b4f';
       ctx.lineWidth = s.selected === type ? 3 : 1.5;
       ctx.strokeRect(rc.x + 1, rc.y + 1, rc.w - 2, rc.h - 2);
-      // 图标
+      // 图标：可用=彩色卡面，冷却/买不起=灰色卡面（原版种子栏两态）
       const icon = CARD_ICON[type];
-      if (!sprites.draw(ctx, icon, rc.x + 6, rc.y + 6, rc.w - 12, rc.h - 26, clock)) {
-        emoji(PLANT_EMOJI[type], rc.x + rc.w / 2, rc.y + 30, 30);
-      }
+      const usable = afford && cd <= 0;
+      let drew = sprites.draw(ctx, usable ? icon : `${icon}-gray`, rc.x + 6, rc.y + 6, rc.w - 12, rc.h - 26, clock);
+      if (!drew) drew = sprites.draw(ctx, icon, rc.x + 6, rc.y + 6, rc.w - 12, rc.h - 26, clock);
+      if (!drew) emoji(PLANT_EMOJI[type], rc.x + rc.w / 2, rc.y + 30, 30);
       // 花费
       ctx.fillStyle = afford ? '#3a2c18' : '#a33';
       ctx.font = 'bold 13px system-ui, sans-serif';

@@ -119,8 +119,18 @@
     "fps": 1,
     "frames": 1
   },
+  "card-sunflower-gray": {
+    "file": "card-sunflower-gray.png",
+    "fps": 1,
+    "frames": 1
+  },
   "card-peashooter": {
     "file": "card-peashooter.png",
+    "fps": 1,
+    "frames": 1
+  },
+  "card-peashooter-gray": {
+    "file": "card-peashooter-gray.png",
     "fps": 1,
     "frames": 1
   },
@@ -129,8 +139,18 @@
     "fps": 1,
     "frames": 1
   },
+  "card-wallnut-gray": {
+    "file": "card-wallnut-gray.png",
+    "fps": 1,
+    "frames": 1
+  },
   "card-snowpea": {
     "file": "card-snowpea.png",
+    "fps": 1,
+    "frames": 1
+  },
+  "card-snowpea-gray": {
+    "file": "card-snowpea-gray.png",
     "fps": 1,
     "frames": 1
   },
@@ -139,8 +159,18 @@
     "fps": 1,
     "frames": 1
   },
+  "card-potatomine-gray": {
+    "file": "card-potatomine-gray.png",
+    "fps": 1,
+    "frames": 1
+  },
   "card-cherrybomb": {
     "file": "card-cherrybomb.png",
+    "fps": 1,
+    "frames": 1
+  },
+  "card-cherrybomb-gray": {
+    "file": "card-cherrybomb-gray.png",
     "fps": 1,
     "frames": 1
   },
@@ -149,8 +179,18 @@
     "fps": 1,
     "frames": 1
   },
+  "card-jalapeno-gray": {
+    "file": "card-jalapeno-gray.png",
+    "fps": 1,
+    "frames": 1
+  },
   "card-repeater": {
     "file": "card-repeater.png",
+    "fps": 1,
+    "frames": 1
+  },
+  "card-repeater-gray": {
+    "file": "card-repeater-gray.png",
     "fps": 1,
     "frames": 1
   },
@@ -159,8 +199,18 @@
     "fps": 1,
     "frames": 1
   },
+  "card-chomper-gray": {
+    "file": "card-chomper-gray.png",
+    "fps": 1,
+    "frames": 1
+  },
   "card-threepeater": {
     "file": "card-threepeater.png",
+    "fps": 1,
+    "frames": 1
+  },
+  "card-threepeater-gray": {
+    "file": "card-threepeater-gray.png",
     "fps": 1,
     "frames": 1
   }
