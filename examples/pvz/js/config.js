@@ -9,7 +9,7 @@ export const GRID = { rows: 5, cols: 9, cellW: 80, cellH: 96, fieldX: 120, field
 export const RULES = {
   startSun: 50,
   sunValue: 25,
-  skySunPeriod: 9.5,      // 天空落阳光间隔（秒）
+  skySunPeriod: 8.5,      // 天空落阳光间隔（秒）
   skySunFirst: 4,
   sunLife: 15,            // 地面阳光存活时间（秒）
   sunRadius: 34,          // 点击拾取半径
@@ -18,8 +18,8 @@ export const RULES = {
   eatDps: 100,            // 僵尸啃食每秒伤害
   slowFactor: 0.5,
   slowTime: 4,
-  waveFirst: 16,          // 首波开始时间（秒）
-  waveGap: 20,            // 相邻波次间隔（秒）
+  waveFirst: 24,          // 首波开始时间（秒）：留足布阵与攒阳光时间
+  waveGap: 26,            // 相邻波次间隔（秒）
 };
 
 /* 卡片顺序 = 种子栏顺序 */
@@ -29,7 +29,7 @@ export const CARDS = [
 ];
 
 export const PLANTS = {
-  sunflower:   { name: '向日葵',   cost: 50,  cd: 7.5,  hp: 300,  produce: 25, period: 24, firstAt: 7 },
+  sunflower:   { name: '向日葵',   cost: 50,  cd: 7.5,  hp: 300,  produce: 25, period: 20, firstAt: 6 },
   peashooter:  { name: '豌豆射手', cost: 100, cd: 7.5,  hp: 300,  period: 1.5, dmg: 20 },
   wallnut:     { name: '坚果',     cost: 50,  cd: 30,   hp: 4000 },
   snowpea:     { name: '寒冰射手', cost: 175, cd: 7.5,  hp: 300,  period: 1.5, dmg: 20 },
@@ -42,11 +42,12 @@ export const PLANTS = {
 };
 
 export const ZOMBIES = {
-  normal:    { name: '普通僵尸', hp: 270, speed: 22 },
-  cone:      { name: '路障僵尸', hp: 270, armor: 370,  speed: 22 },
-  bucket:    { name: '铁桶僵尸', hp: 270, armor: 1100, speed: 22 },
-  newspaper: { name: '报纸僵尸', hp: 270, armor: 150,  speed: 22, rageSpeed: 46 },
-  flag:      { name: '旗帜僵尸', hp: 270, speed: 30 },
+  // 网页版下调过血量（原版普通 270）：首版反馈「血条太厚」
+  normal:    { name: '普通僵尸', hp: 180, speed: 22 },
+  cone:      { name: '路障僵尸', hp: 180, armor: 260,  speed: 22 },
+  bucket:    { name: '铁桶僵尸', hp: 180, armor: 700,  speed: 22 },
+  newspaper: { name: '报纸僵尸', hp: 180, armor: 120,  speed: 22, rageSpeed: 46 },
+  flag:      { name: '旗帜僵尸', hp: 180, speed: 30 },
 };
 
 /* 波次：types 为 [类型, 数量]，gap 为波内出怪间隔；flag 波显示「一大波僵尸」横幅 */
@@ -54,18 +55,18 @@ export const LEVELS = [
   {
     name: '1-1 初来乍到',
     waves: [
+      { types: [['normal', 2]], gap: 6 },
       { types: [['normal', 2]], gap: 5 },
-      { types: [['normal', 3]], gap: 4.5 },
-      { types: [['normal', 3], ['flag', 1]], gap: 3.5, flag: true },
+      { types: [['normal', 2], ['flag', 1]], gap: 4, flag: true },
     ],
   },
   {
     name: '1-2 路障来了',
     waves: [
-      { types: [['normal', 3]], gap: 4.5 },
+      { types: [['normal', 3]], gap: 5 },
+      { types: [['normal', 2], ['cone', 1]], gap: 4.5 },
       { types: [['normal', 2], ['cone', 2]], gap: 4 },
-      { types: [['normal', 3], ['cone', 2]], gap: 3.5 },
-      { types: [['cone', 3], ['flag', 1]], gap: 3, flag: true },
+      { types: [['cone', 2], ['flag', 1]], gap: 3.5, flag: true },
     ],
   },
   {
