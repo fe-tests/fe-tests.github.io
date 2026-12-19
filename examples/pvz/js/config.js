@@ -114,7 +114,7 @@ export const SFX = {
   groan: 'groan3.mp3',
   mower: 'lawnmower.mp3',
   win: 'winmusic.mp3',
-  lose: 'lossmusic.mp3',
+  lose: 'losemusic.mp3',
   wave: 'hugewave.mp3',
   bgm: 'pvzs.mp3',
 };
