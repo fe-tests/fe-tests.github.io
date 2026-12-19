@@ -38,10 +38,10 @@
 ## 4. 渲染与视图
 
 - Canvas 2D 单画布；层序：草坪 → 小推车 → 植物 → 僵尸 → 豌豆 → 阳光 → 特效 → 种子栏/进度条/横幅。
-- 素材：pvzjs 仓库全量入库 `assets/images|audio/`（来源与许可见 §7）；运行时实际用的是 `assets/sprites/`——由 `tools/bake-sprites.mjs`（ffmpeg）把 GIF 烘焙成 PNG 帧横条 + `manifest.json`（fps/帧数），渲染层 `drawImage` 子矩形取帧。
+- 素材：pvzjs `images/audio` 入库并裁剪至所需（90 文件 6MB，来源与许可见 §7）；运行时实际用的是 `assets/sprites/`——由 `tools/bake-sprites.mjs`（ffmpeg）把 GIF 烘焙成 PNG 帧横条 + `manifest.json`（fps/帧数），渲染层 `drawImage` 子矩形取帧。
   - 为什么烘焙：canvas 画 animated GIF 只出当前帧、无法按实体状态选帧/暂停；横条让 idle/attack/eat 完全可控，且 ffmpeg 只在开发期用一次，运行时零依赖。
   - 状态动画映射：大嘴花消化中 → `ChomperDigest`；土豆雷未就绪 → `PotatoMineNotReady`；报纸僵尸破报激怒 → `HeadWalk`（无报行走）；各僵尸 `*Attack` → 啃食帧。
-  - 入库 853 文件 62.6MB（904 清单中 51 个为 Pages 快照缺口，全是 MVP 不用的 PvZ2/中文版素材，见 devlog 下载记录）。
+  - 入库首批 853 文件 62.6MB，裁剪至 90 文件 6MB——只留烘焙映射引用的 10 植物目录 + 5 僵尸目录 + 10 卡面 + 11 个运行时 mp3（904 清单中 51 个为 Pages 快照缺口，见 devlog 下载记录）。
 - 兜底：manifest 缺条目时用 emoji + 色块画（卡片/植物/僵尸/配件），素材缺失不白屏。
 - DPR：`resize()` 按 devicePixelRatio（≤2.5）设 backing store，CSS 等比缩放；窗口 resize 重设。
 
@@ -51,7 +51,7 @@
 | --- | --- | --- |
 | 选卡 | 点卡片 / 数字键 1-0 | 点卡片（≥44px） |
 | 种植 / 铲除 | 点格子 / 铲子或 S | 点卡片→点格子 / 点铲子→点格子 |
-| 拾取阳光 | 点击 | 点击 |
+| 拾取阳光 | 点击（含下落中） | 点击（含下落中） |
 | 暂停 / 静音 | Esc(P) / M | 右上 ⏸ / 🔊 |
 
 - 画布坐标换算：`getBoundingClientRect` 比例映射到 900×600；`touch-action: none` + `touchmove preventDefault` 防滚动/双击缩放。
@@ -64,7 +64,7 @@
 
 ## 7. 关键取舍
 
-- **素材下载而非全程序化**：站内模板倾向「能程序化生成的素材一律代码生成」，但本页用户明确要求下载完整素材 → 全量入库 pvzjs 的 images/audio（62.6MB），游戏按需启用；仓库体积 gitee/github 均可承载，后续可裁。
+- **素材下载而非全程序化**：站内模板倾向「能程序化生成的素材一律代码生成」，但本页用户明确要求下载完整素材 → 入库 pvzjs 的 images/audio 后裁剪至运行时/烘焙所需（90 文件 6MB）；仓库体积 gitee/github 均可承载。
 - **素材来源用 Pages 快照而非 zip**：国内直连 GitHub zip/clone 反复截断/重置（见 devlog），Pages 站点逐文件拉取 + 12 路并行 + 逐文件尺寸校验，20 分钟内拿全；快照缺口用 git tree 清单兜底核对。
 - **素材许可**：pvzjs（[studyzy/pvzjs](https://github.com/studyzy/pvzjs)，fork 自 [Azure12355/game-plant-vs-zombies](https://github.com/Azure12355/game-plant-vs-zombies)）许可为 Other，图片/音频为 PopCap 原版提取——**仅限个人学习/非商业用途**，页面与 README 均已注明出处。商用需整体换程序化素材。
 - **canvas 而非 DOM**：弹丸/AOE/小推车等大量动态实体用 canvas 统一渲染与碰撞；DOM 只承载菜单/结算（样式与可达性更好）。

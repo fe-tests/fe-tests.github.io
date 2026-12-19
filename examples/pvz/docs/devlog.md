@@ -9,8 +9,10 @@
 | 2026-12-19 18:56 | 用 `tools/new-page.js` 创建页面目录（`index.html` + `README.md` + `docs/`） | 建立符合规范的骨架 | 页面可访问，注册表已追加条目 |
 | 2026-12-19 19:10 | 写完引擎/渲染/输入/音频/UI/入口 7 个模块 + `selftest.mjs` + `headless.mjs` | 先跑通纯逻辑与启动链路，素材未到不阻塞 | selftest 19 项、headless 14 项全绿 |
 | 2026-12-19 19:20 | 修引擎波次队列 bug；修 headless 桩 3 处 | 见「踩坑与解法」 | 自检全绿 |
-| 2026-12-19 19:50 | 下载 pvzjs 全量素材入库 `assets/images|audio/`（853 文件 62.6MB）；`bake-sprites.mjs` 烘焙 33 个帧条（3.3MB） | 用户要求「先从网上下载完整素材」 | 见下方下载记录；HTTP 冒烟全 200 |
+| 2026-12-19 19:50 | 下载 pvzjs 全量素材入库 `assets/images|audio/`（853 文件 62.6MB）；`bake-sprites.mjs` 烘焙 23 个帧条 + 10 张卡面（3.3MB） | 用户要求「先从网上下载完整素材」 | 见下方下载记录；HTTP 冒烟全 200 |
 | 2026-12-19 20:50 | 难度调平：首波 16→24s、波间隔 20→26s、僵尸血量 270→180（护甲同比例下调）、1-1/1-2 波次减量、向日葵 24→20s | 首版试玩反馈「僵尸出现太快、血条太厚」 | selftest/headless 全绿 |
+| 2026-12-19 20:56 | 下落中的阳光可点击收集：`collectSunAt` 去掉 `state==='idle'` 过滤 + selftest 断言 | 用户反馈下落中的阳光点不到 | selftest 21 项全绿 |
+| 2026-12-19 20:58 | 素材裁剪：images/audio 853→90 文件（62.6→6MB），仅留烘焙映射引用的 10 植物目录 + 5 僵尸目录 + 10 卡面 + 11 个运行时 mp3；历史重写（素材提交 amend + 后续 5 提交 rebase）强推 | 用户要求「没有用到的素材清除掉」 | selftest/headless 全绿 |
 
 ## 下载记录（素材来源）
 
@@ -18,7 +20,7 @@
 - 文件清单：`api.github.com/repos/studyzy/pvzjs/git/trees/<images|audio sha>?recursive=1`（904 个 gif/png/mp3，67.2MB）。
 - 逐文件下载：GitHub 直连（zip/clone）与镜像（ghproxy/gh-proxy/kkgithub/gitclone）均不稳或损坏 → 改从 **GitHub Pages 快照**拉取：主源 `https://azure12355.github.io/game-plant-vs-zombies/`，回退 `https://studyzy.github.io/pvzjs/`；12 路并行。
 - 校验：逐文件与 git tree blob 尺寸比对——**851/904 精确匹配**（含 3 个中文文件名经 UTF-8 重抓）；2 个为 Pages 快照版本差异（`PB10.gif`、`Zomboni/5.gif`）；**51 个缺失**全是 Pages 快照没有的 PvZ2/中文版独占素材（4Sunflower、ChomperPea、FirePeashooter、PineTree、WaterShooter、BigFootballZombie、PeaShooterZombie 等），MVP 10 植物 + 5 僵尸 + 10 卡片图标 + 10 音频**零缺口**。
-- 入库结果：`assets/images|audio/` 853 文件 62.6MB；`assets/sprites/` 烘焙产物 33 帧条 + manifest 3.3MB。
+- 入库结果：`assets/images|audio/` 首批 853 文件 62.6MB，裁剪后 90 文件 6MB（见里程碑表）；`assets/sprites/` 烘焙产物 23 帧条 + 10 卡面 + manifest 3.3MB。
 - 下载日期：2026-12-19
 
 ## 踩坑与解法
@@ -33,9 +35,9 @@
 
 ## 性能与兼容记录
 
-- 入口体积：代码 + 文档 + 工具 47.5KB（不含素材）；素材 62.6MB 入库，运行时实际加载 = manifest + 按需帧条（单局约 1–2MB）+ 10 个 mp3。
+- 入口体积：代码 + 文档 + 工具 47.5KB（不含素材）；素材 6MB 入库（62.6MB 裁剪而来），运行时实际加载 = manifest + 按需帧条（单局约 1–2MB）+ 11 个 mp3（含 BGM）。
 - 帧率 / 内存基线：待浏览器实测（canvas 实体上限 ~60 僵尸 + 弹丸，理论无压力）。
-- 测试过的浏览器与设备：headless.mjs（Node 24 替身 DOM，14 项）；HTTP 冒烟（页面/模块/manifest/帧条/音频/registry 全 200）；浏览器实测待填。
+- 测试过的浏览器与设备：headless.mjs（Node 24 替身 DOM，16 项）；HTTP 冒烟（页面/模块/manifest/帧条/音频/registry 全 200）；浏览器实测待填。
 
 ## 拆分记录（做了拆才写，没拆就删掉本节）
 

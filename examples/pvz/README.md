@@ -53,11 +53,11 @@ node server.js                                # 站点根目录执行，监听 0
 | `js/input.js` | 指针/键盘/触控 |
 | `js/ui.js` | DOM 覆盖层：主菜单/暂停/胜负结算 |
 | `tools/bake-sprites.mjs` | 开发期：GIF → PNG 帧横条 + manifest（ffmpeg） |
-| `tools/selftest.mjs` | 引擎断言 19 项（经济/命中/AOE/推车/胜负/可复现） |
-| `tools/headless.mjs` | 替身 DOM 跑入口 14 项断言 |
+| `tools/selftest.mjs` | 引擎断言 21 项（经济/命中/AOE/推车/胜负/可复现/下落阳光） |
+| `tools/headless.mjs` | 替身 DOM 跑入口 16 项断言 |
 
 - **引擎与表现分离**：纯逻辑在 `ENGINE-START/END` 之间，只 `emit` 事件（sfx/banner/shake），渲染与音频只读状态 + 消费事件。
-- **素材管线**：仓库全量 `images/audio` 入库（853 文件 62.6MB，来源与校验见 `docs/devlog.md` 下载记录）→ `bake-sprites.mjs` 烘焙 33 个 GIF 为帧条（3.3MB）→ 运行时 `drawImage` 子矩形；素材缺失走 emoji 兜底，不白屏。
+- **素材管线**：`images/audio` 按运行时/烘焙所需入库（90 文件 6MB，来源与校验见 `docs/devlog.md` 下载记录）→ `bake-sprites.mjs` 烘焙 23 个 GIF 帧条 + 10 张两态卡面（3.3MB）→ 运行时 `drawImage` 子矩形；素材缺失走 emoji 兜底，不白屏。
 
 ## 依赖
 
