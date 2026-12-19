@@ -1,0 +1,16 @@
+# 换行与二进制约定
+# * text=auto：文本文件入库 LF、签出按 core.autocrlf（本站 Windows 侧 CRLF）
+# 图片/音频等二进制必须显式 binary：autocrlf=true 时个别无 NUL 字节的 GIF
+# （如 Zombies/Zomboni/5.gif）会被误判为文本，checkout 时 CRLF 转码损坏文件。
+* text=auto
+*.png binary
+*.gif binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.bmp binary
+*.mp3 binary
+*.ogg binary
+*.wav binary
+*.m4a binary
