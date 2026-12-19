@@ -16,7 +16,7 @@ export function writeSave(save) {
 }
 
 export function createState() {
-  const save = loadSave();
+  let save = loadSave();
   const s = {
     screen: 'menu',           // menu | game
     levelIdx: 0,

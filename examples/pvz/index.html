@@ -27,6 +27,20 @@
   <div id="overlay" class="hidden"></div>
 </div>
 <p class="hint">点卡片选植物 → 点格子种植 · 点阳光收集 · 铲子/🪏 移除 · Esc 暂停 · M 静音 · 数字键 1-0 选卡</p>
+<script>
+  // 失败面板：模块加载/运行出错时把错误显示出来，不白屏（站内约定）
+  'use strict';
+  window.addEventListener('error', function (e) {
+    var box = document.getElementById('errbox');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'errbox';
+      box.style.cssText = 'max-width:860px;margin:16px auto;padding:16px;background:#3a1d1d;border:1px solid #7a3030;border-radius:12px;color:#ffd7d7;font:13px/1.6 system-ui,monospace;white-space:pre-wrap;';
+      document.body.insertBefore(box, document.getElementById('stage'));
+    }
+    box.textContent = '⚠ 页面出错：' + (e.message || e.type) + (e.filename ? '\n' + e.filename + ':' + e.lineno : '') + '\n请打开 F12 控制台看完整堆栈。';
+  });
+</script>
 <script type="module" src="./js/main.js"></script>
 </body>
 </html>

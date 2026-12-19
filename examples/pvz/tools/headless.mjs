@@ -127,6 +127,9 @@ function findLevelButton(el) {
 }
 const btn = findLevelButton(overlay);
 ok(!!btn, '第一关按钮存在且未锁');
+// 面板必须跨帧保持同一元素：每帧重建会让真实浏览器的 click 永远不触发
+pump(5);
+ok(findLevelButton(overlay) === btn, '菜单按钮跨帧是同一元素（点击不被重建吞掉）');
 btn.fire('click');
 pump(5);
 ok(PVZ.state.screen === 'game' && !!PVZ.state.engine, '进入第 1 关并创建引擎');
@@ -148,6 +151,14 @@ ok(PVZ.state.engine.s.phase === 'playing', '主循环推进无异常');
 pump(3);
 ok(PVZ.state.engine.s.phase === 'paused', 'Esc 暂停');
 ok(overlay.innerHTML.includes('已暂停'), '暂停面板渲染');
+const findBtnText = (el, txt) => {
+  if (String(el.tagName).toLowerCase() === 'button' && (el.innerHTML || '').includes(txt)) return el;
+  for (const c of el.children) { const r = findBtnText(c, txt); if (r) return r; }
+  return null;
+};
+const resumeBtn = findBtnText(overlay, '继续');
+pump(4);
+ok(resumeBtn && findBtnText(overlay, '继续') === resumeBtn, '暂停面板按钮跨帧同一元素');
 (winLs.keydown || []).forEach((fn) => fn({ key: 'm', preventDefault() {} }));
 pump(3);
 ok(btnMute.textContent === '🔇', 'M 键静音并同步按钮图标');

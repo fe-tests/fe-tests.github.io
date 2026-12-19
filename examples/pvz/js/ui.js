@@ -8,6 +8,8 @@ export function createUI(root, state, hooks) {
   const overlay = root.querySelector('#overlay');
   const btnPause = root.querySelector('#btn-pause');
   const btnMute = root.querySelector('#btn-mute');
+  let viewKey = null;      // 当前面板视图；只在变化时重建 DOM
+  let lastMuted = null;    // 静音图标只在变化时改 textContent
 
   function el(tag, cls, html) {
     const e = document.createElement(tag);
@@ -76,13 +78,22 @@ export function createUI(root, state, hooks) {
   function sync() {
     const inGame = state.screen === 'game' && state.engine;
     btnPause.classList.toggle('hidden', !inGame);
-    btnMute.textContent = state.muted ? '🔇' : '🔊';
-    const phase = inGame ? state.engine.s.phase : null;
-    if (!inGame) {
-      if (state.screen === 'menu') showMenu();
-      else overlay.classList.add('hidden');
-    } else if (phase === 'paused') showPause();
-    else if (state.result) showResult(state.result);
+    if (state.muted !== lastMuted) {
+      lastMuted = state.muted;
+      btnMute.textContent = state.muted ? '🔇' : '🔊';
+    }
+    // 关键：面板必须跨帧保持同一批元素——每帧重建会让 mousedown/mouseup
+    // 落在不同节点上，click 永远不触发（按钮「点了没反应」的根因）。
+    let key;
+    if (!inGame) key = state.screen === 'menu' ? 'menu' : 'none';
+    else if (state.engine.s.phase === 'paused') key = 'pause';
+    else if (state.result) key = `result:${state.result.won}:${state.result.levelIdx}`;
+    else key = 'game';
+    if (key === viewKey) return;
+    viewKey = key;
+    if (key === 'menu') showMenu();
+    else if (key === 'pause') showPause();
+    else if (key.startsWith('result:')) showResult(state.result);
     else overlay.classList.add('hidden');
   }
 
