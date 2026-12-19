@@ -8,7 +8,7 @@
 | 状态 | `experimental`（改状态只改 `registry.json`） |
 | 标签 | `#game` `#canvas` `#tower-defense` `#pvz` |
 | 入口 | `examples/pvz/index.html` |
-| 创建 / 更新 | 2026-12-19 18:56:00 / 2026-12-19 19:40:00 |
+| 创建 / 更新 | 2026-12-19 18:56:00 / 2026-12-19 19:55:00 |
 
 | 注册项 | `registry.json` 中 `url = "examples/pvz/index.html"` |
 
@@ -57,7 +57,7 @@ node server.js                                # 站点根目录执行，监听 0
 | `tools/headless.mjs` | 替身 DOM 跑入口 14 项断言 |
 
 - **引擎与表现分离**：纯逻辑在 `ENGINE-START/END` 之间，只 `emit` 事件（sfx/banner/shake），渲染与音频只读状态 + 消费事件。
-- **素材管线**：仓库全量 `images/audio` 入库 → `bake-sprites.mjs` 烘焙 MVP 所需 GIF 为帧条 → 运行时 `drawImage` 子矩形；素材缺失走 emoji 兜底，不白屏。
+- **素材管线**：仓库全量 `images/audio` 入库（853 文件 62.6MB，来源与校验见 `docs/devlog.md` 下载记录）→ `bake-sprites.mjs` 烘焙 33 个 GIF 为帧条（3.3MB）→ 运行时 `drawImage` 子矩形；素材缺失走 emoji 兜底，不白屏。
 
 ## 依赖
 

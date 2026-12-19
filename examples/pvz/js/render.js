@@ -163,7 +163,9 @@ export function createRenderer(canvas, sprites) {
       const def = PLANTS[p.type];
       // 土豆雷未就绪/大嘴花消化中：半透明提示
       if ((p.type === 'potatomine' && p.armT > 0) || (p.type === 'chomper' && p.digestT > 0)) ctx.globalAlpha = 0.55;
-      const name = `plant-${p.type}${p.state === 'attack' ? '-attack' : ''}`;
+      let name = `plant-${p.type}`;
+      if (p.type === 'chomper' && p.digestT > 0) name = 'plant-chomper-digest';
+      if (p.type === 'potatomine' && p.armT > 0) name = 'plant-potatomine-notready';
       if (!sprites.draw(ctx, name, rc.x + 8, rc.y + 8, rc.w - 16, rc.h - 14, clock + p.r * 0.37 + p.c * 0.11)) {
         emoji(PLANT_EMOJI[p.type], cx, cy, p.type === 'wallnut' ? 44 : 40);
       }
@@ -201,7 +203,9 @@ export function createRenderer(canvas, sprites) {
         ctx.restore();
         continue;
       }
-      const name = `zombie-${z.type}${z.state === 'eat' ? '-eat' : ''}`;
+      let name = `zombie-${z.type}`;
+      if (z.type === 'newspaper' && z.enraged) name = 'zombie-newspaper-rage';
+      else if (z.state === 'eat') name += '-eat';
       if (!sprites.draw(ctx, name, z.x - 34, y - 52, 68, 84, clock + z.id * 0.23)) {
         emoji('🧟', z.x, y - 8, 46);
         // 兜底配件

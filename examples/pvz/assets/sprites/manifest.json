@@ -1,0 +1,167 @@
+{
+  "plant-sunflower": {
+    "file": "plant-sunflower.png",
+    "fps": 5,
+    "frames": 25
+  },
+  "plant-peashooter": {
+    "file": "plant-peashooter.png",
+    "fps": 6,
+    "frames": 25
+  },
+  "plant-wallnut": {
+    "file": "plant-wallnut.png",
+    "fps": 4,
+    "frames": 17
+  },
+  "plant-snowpea": {
+    "file": "plant-snowpea.png",
+    "fps": 6,
+    "frames": 25
+  },
+  "plant-potatomine": {
+    "file": "plant-potatomine.png",
+    "fps": 4,
+    "frames": 11
+  },
+  "plant-potatomine-notready": {
+    "file": "plant-potatomine-notready.png",
+    "fps": 3,
+    "frames": 1
+  },
+  "plant-cherrybomb": {
+    "file": "plant-cherrybomb.png",
+    "fps": 6,
+    "frames": 14
+  },
+  "plant-jalapeno": {
+    "file": "plant-jalapeno.png",
+    "fps": 6,
+    "frames": 13
+  },
+  "plant-repeater": {
+    "file": "plant-repeater.png",
+    "fps": 6,
+    "frames": 25
+  },
+  "plant-chomper": {
+    "file": "plant-chomper.png",
+    "fps": 6,
+    "frames": 25
+  },
+  "plant-chomper-digest": {
+    "file": "plant-chomper-digest.png",
+    "fps": 4,
+    "frames": 16
+  },
+  "plant-threepeater": {
+    "file": "plant-threepeater.png",
+    "fps": 6,
+    "frames": 32
+  },
+  "zombie-normal": {
+    "file": "zombie-normal.png",
+    "fps": 5,
+    "frames": 47
+  },
+  "zombie-normal-eat": {
+    "file": "zombie-normal-eat.png",
+    "fps": 8,
+    "frames": 40
+  },
+  "zombie-cone": {
+    "file": "zombie-cone.png",
+    "fps": 5,
+    "frames": 47
+  },
+  "zombie-cone-eat": {
+    "file": "zombie-cone-eat.png",
+    "fps": 8,
+    "frames": 40
+  },
+  "zombie-bucket": {
+    "file": "zombie-bucket.png",
+    "fps": 5,
+    "frames": 47
+  },
+  "zombie-bucket-eat": {
+    "file": "zombie-bucket-eat.png",
+    "fps": 8,
+    "frames": 40
+  },
+  "zombie-newspaper": {
+    "file": "zombie-newspaper.png",
+    "fps": 5,
+    "frames": 19
+  },
+  "zombie-newspaper-eat": {
+    "file": "zombie-newspaper-eat.png",
+    "fps": 8,
+    "frames": 24
+  },
+  "zombie-newspaper-rage": {
+    "file": "zombie-newspaper-rage.png",
+    "fps": 6,
+    "frames": 47
+  },
+  "zombie-flag": {
+    "file": "zombie-flag.png",
+    "fps": 6,
+    "frames": 47
+  },
+  "zombie-flag-eat": {
+    "file": "zombie-flag-eat.png",
+    "fps": 8,
+    "frames": 40
+  },
+  "card-sunflower": {
+    "file": "card-sunflower.png",
+    "fps": 1,
+    "frames": 1
+  },
+  "card-peashooter": {
+    "file": "card-peashooter.png",
+    "fps": 1,
+    "frames": 1
+  },
+  "card-wallnut": {
+    "file": "card-wallnut.png",
+    "fps": 1,
+    "frames": 1
+  },
+  "card-snowpea": {
+    "file": "card-snowpea.png",
+    "fps": 1,
+    "frames": 1
+  },
+  "card-potatomine": {
+    "file": "card-potatomine.png",
+    "fps": 1,
+    "frames": 1
+  },
+  "card-cherrybomb": {
+    "file": "card-cherrybomb.png",
+    "fps": 1,
+    "frames": 1
+  },
+  "card-jalapeno": {
+    "file": "card-jalapeno.png",
+    "fps": 1,
+    "frames": 1
+  },
+  "card-repeater": {
+    "file": "card-repeater.png",
+    "fps": 1,
+    "frames": 1
+  },
+  "card-chomper": {
+    "file": "card-chomper.png",
+    "fps": 1,
+    "frames": 1
+  },
+  "card-threepeater": {
+    "file": "card-threepeater.png",
+    "fps": 1,
+    "frames": 1
+  }
+}

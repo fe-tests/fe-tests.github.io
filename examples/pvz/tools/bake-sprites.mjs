@@ -24,29 +24,37 @@ const FFMPEG = process.env.FFMPEG || 'ffmpeg';
 
 /* 动画映射：manifest 名 → { dir: images/ 下目录, gifs: 候选文件名, fps } */
 const ANIMS = {
-  'plant-sunflower':   { dir: 'Sunflower',   gifs: ['Sunflower.gif', '0.gif'], fps: 5 },
-  'plant-peashooter':  { dir: 'Peashooter',  gifs: ['Peashooter.gif', '0.gif'], fps: 6 },
-  'plant-wallnut':     { dir: 'Wallnut',     gifs: ['Wallnut.gif', 'Wall-nut.gif', '0.gif'], fps: 4 },
-  'plant-snowpea':     { dir: 'SnowPea',     gifs: ['SnowPea.gif', '0.gif'], fps: 6 },
-  'plant-potatomine':  { dir: 'PotatoMine',  gifs: ['PotatoMine.gif', '0.gif'], fps: 4 },
-  'plant-cherrybomb':  { dir: 'CherryBomb',  gifs: ['CherryBomb.gif', '0.gif'], fps: 6 },
-  'plant-jalapeno':    { dir: 'Jalapeno',    gifs: ['Jalapeno.gif', '0.gif'], fps: 6 },
-  'plant-repeater':    { dir: 'Repeater',    gifs: ['Repeater.gif', '0.gif'], fps: 6 },
-  'plant-chomper':     { dir: 'Chomper',     gifs: ['Chomper.gif', '0.gif'], fps: 6 },
-  'plant-threepeater': { dir: 'Threepeater', gifs: ['Threepeater.gif', '0.gif'], fps: 6 },
-  'zombie-normal':     { dir: 'Zombies',     gifs: ['Zombie.gif', 'NormalZombie.gif', '0.gif'], fps: 5 },
-  'zombie-cone':       { dir: 'Zombies',     gifs: ['ConeZombie.gif', 'ConeheadZombie.gif', '0.gif'], fps: 5 },
-  'zombie-bucket':     { dir: 'Zombies',     gifs: ['BucketZombie.gif', 'BucketheadZombie.gif', '0.gif'], fps: 5 },
-  'zombie-newspaper':  { dir: 'Zombies',     gifs: ['NewspaperZombie.gif', '0.gif'], fps: 5 },
-  'zombie-flag':       { dir: 'Zombies',     gifs: ['FlagZombie.gif', '0.gif'], fps: 6 },
+  'plant-sunflower':   { dir: 'Plants/SunFlower',   gifs: ['SunFlower.gif', '0.gif'], fps: 5 },
+  'plant-peashooter':  { dir: 'Plants/Peashooter',  gifs: ['Peashooter.gif', '0.gif'], fps: 6 },
+  'plant-wallnut':     { dir: 'Plants/WallNut',     gifs: ['WallNut.gif', '0.gif'], fps: 4 },
+  'plant-snowpea':     { dir: 'Plants/SnowPea',     gifs: ['SnowPea.gif', '0.gif'], fps: 6 },
+  'plant-potatomine':  { dir: 'Plants/PotatoMine',  gifs: ['PotatoMine.gif', '0.gif'], fps: 4 },
+  'plant-potatomine-notready': { dir: 'Plants/PotatoMine', gifs: ['PotatoMineNotReady.gif'], fps: 3 },
+  'plant-cherrybomb':  { dir: 'Plants/CherryBomb',  gifs: ['CherryBomb.gif', '0.gif'], fps: 6 },
+  'plant-jalapeno':    { dir: 'Plants/Jalapeno',    gifs: ['Jalapeno.gif', '0.gif'], fps: 6 },
+  'plant-repeater':    { dir: 'Plants/Repeater',    gifs: ['Repeater.gif', '0.gif'], fps: 6 },
+  'plant-chomper':     { dir: 'Plants/Chomper',     gifs: ['Chomper.gif', '0.gif'], fps: 6 },
+  'plant-chomper-digest': { dir: 'Plants/Chomper',  gifs: ['ChomperDigest.gif'], fps: 4 },
+  'plant-threepeater': { dir: 'Plants/Threepeater', gifs: ['Threepeater.gif', '0.gif'], fps: 6 },
+  'zombie-normal':     { dir: 'Zombies/Zombie',           gifs: ['Zombie.gif', '0.gif'], fps: 5 },
+  'zombie-normal-eat': { dir: 'Zombies/Zombie',           gifs: ['ZombieAttack.gif'], fps: 8 },
+  'zombie-cone':       { dir: 'Zombies/ConeheadZombie',   gifs: ['ConeheadZombie.gif', '0.gif'], fps: 5 },
+  'zombie-cone-eat':   { dir: 'Zombies/ConeheadZombie',   gifs: ['ConeheadZombieAttack.gif'], fps: 8 },
+  'zombie-bucket':     { dir: 'Zombies/BucketheadZombie', gifs: ['BucketheadZombie.gif', '0.gif'], fps: 5 },
+  'zombie-bucket-eat': { dir: 'Zombies/BucketheadZombie', gifs: ['BucketheadZombieAttack.gif'], fps: 8 },
+  'zombie-newspaper':  { dir: 'Zombies/NewspaperZombie',  gifs: ['1.gif', '0.gif'], fps: 5 },
+  'zombie-newspaper-eat':  { dir: 'Zombies/NewspaperZombie', gifs: ['HeadAttack1.gif'], fps: 8 },
+  'zombie-newspaper-rage': { dir: 'Zombies/NewspaperZombie', gifs: ['HeadWalk1.gif'], fps: 6 },
+  'zombie-flag':       { dir: 'Zombies/FlagZombie',       gifs: ['FlagZombie.gif', '0.gif'], fps: 6 },
+  'zombie-flag-eat':   { dir: 'Zombies/FlagZombie',       gifs: ['FlagZombieAttack.gif'], fps: 8 },
 };
 
 /* 卡片图标：manifest 名 → images/Card 下候选 PNG */
 const CARDS = {
-  'card-sunflower':   ['Plants/Sunflower.png', 'Plants/4Sunflower.png', 'Plants/Sunflower1.png'],
-  'card-peashooter':  ['Plants/Peashooter.png', 'Plants/PeaShooter.png'],
-  'card-wallnut':     ['Plants/Wallnut.png', 'Plants/Wall-nut.png', 'Plants/WallNut.png'],
-  'card-snowpea':     ['Plants/SnowPea.png', 'Plants/SnowPeashooter.png'],
+  'card-sunflower':   ['Plants/SunFlower.png', 'Plants/Sunflower.png'],
+  'card-peashooter':  ['Plants/Peashooter.png'],
+  'card-wallnut':     ['Plants/WallNut.png'],
+  'card-snowpea':     ['Plants/SnowPea.png'],
   'card-potatomine':  ['Plants/PotatoMine.png'],
   'card-cherrybomb':  ['Plants/CherryBomb.png'],
   'card-jalapeno':    ['Plants/Jalapeno.png'],
@@ -71,8 +79,8 @@ function bakeGif(gifPath, name, fps) {
   ffmpeg(['-y', '-i', gifPath, path.join(tmp, '%03d.png')]);
   const frames = fs.readdirSync(tmp).filter((f) => f.endsWith('.png')).sort();
   if (!frames.length) { fs.rmSync(tmp, { recursive: true, force: true }); return 0; }
-  const n = Math.min(frames.length, 32);
-  // tile 成一行再裁掉多余格（GIF 帧数不固定，先探后裁）
+  const n = frames.length;
+  // tile 成一行横条：帧数必须整除布局，末格不满会报 Invalid argument，故 n = 实际帧数
   ffmpeg(['-y', '-i', path.join(tmp, '%03d.png'), '-vf', `tile=${n}x1:padding=0:color=black`, path.join(OUT, `${name}.png`)]);
   fs.rmSync(tmp, { recursive: true, force: true });
   manifest[name] = { file: `${name}.png`, fps, frames: n };
