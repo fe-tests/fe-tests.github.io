@@ -286,7 +286,6 @@ export function createEngine(levelIdx = 0, seed = 20261219) {
     if (s.phase !== 'playing') return false;
     for (let i = s.suns.length - 1; i >= 0; i--) {
       const sun = s.suns[i];
-      if (sun.state !== 'idle') continue;
       const dx = sun.x - x, dy = sun.y - y;
       if (dx * dx + dy * dy <= RULES.sunRadius * RULES.sunRadius) {
         s.sun += sun.value;

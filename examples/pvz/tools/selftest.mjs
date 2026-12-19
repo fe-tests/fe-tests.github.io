@@ -46,6 +46,15 @@ console.log('pvz selftest');
   }
 }
 
+// 1b) 下落中的阳光也可以点击收集
+{
+  const e = createEngine(0);
+  e.s.suns.push({ x: 300, y: 100, targetY: 200, value: 25, t: 0, state: 'fall' });
+  const before = e.s.sun;
+  ok(e.collectSunAt(300, 100), '下落阳光可点击收集');
+  ok(e.s.sun === before + 25 && e.s.suns.length === 0, '下落阳光收集即生效');
+}
+
 // 2) 豌豆射手命中并击杀普通僵尸
 {
   const e = createEngine(0);
