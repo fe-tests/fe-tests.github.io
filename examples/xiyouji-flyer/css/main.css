@@ -1,0 +1,176 @@
+/* 西游记·筋斗云飞行器（xiyouji-flyer）· 页面样式：屏幕 HUD / 弹窗 / 节点卡 + A4 横向满版打印 */
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #EFE4CC;
+  color: #5B4632;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.back {
+  position: fixed; top: 10px; left: 14px; z-index: 9;
+  color: #8A7358; text-decoration: none; font-size: 13px;
+  background: rgba(255, 252, 242, .85); border-radius: 12px; padding: 4px 10px;
+}
+.back:hover { text-decoration: underline; }
+
+/* ---------- HUD ---------- */
+#hud {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 10px 12px 10px 86px; /* 左侧留给返回角标 */
+  background: #FFFCF2;
+  box-shadow: 0 2px 10px rgba(90, 60, 20, .14);
+  z-index: 2;
+}
+.player {
+  display: flex; align-items: center; gap: 7px;
+  padding: 7px 12px; border-radius: 14px; background: #F4EAD3;
+  font-size: 14px; min-height: 44px;
+}
+.player.active { outline: 3px solid #E8A93C; background: #FFF3D6; }
+.pem { font-size: 20px; }
+.pname { font-weight: 700; }
+.pstat { color: #8A7358; font-size: 12px; }
+.pmerit { font-weight: 700; color: #B0762A; }
+#turnWrap { flex: 1; text-align: center; min-width: 150px; }
+#turnLabel { font-weight: 700; font-size: 15px; }
+#logLine { font-size: 12px; color: #8A7358; min-height: 16px; }
+
+.dice {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 16px; font-weight: 700; font-family: inherit;
+  padding: 10px 20px; min-height: 44px;
+  border: none; border-radius: 16px;
+  background: #E8A93C; color: #fff; cursor: pointer;
+  box-shadow: 0 3px 0 #C9963C;
+}
+.dice:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #C9963C; }
+.dice:disabled { opacity: .55; cursor: default; }
+#diceFace { font-size: 24px; line-height: 1; }
+
+#toolbar { display: flex; gap: 6px; }
+#toolbar button {
+  min-height: 44px; padding: 8px 12px;
+  border: 1px solid #D8C9A8; border-radius: 12px;
+  background: #FFFCF2; color: #5B4632; font-size: 14px; font-family: inherit;
+  cursor: pointer;
+}
+#toolbar button:hover { background: #F4EAD3; }
+
+/* ---------- 棋盘舞台 ---------- */
+#stage {
+  flex: 1; min-height: 0;
+  display: flex; align-items: center; justify-content: center;
+  padding: 10px;
+}
+#board {
+  border-radius: 10px;
+  box-shadow: 0 8px 28px rgba(90, 60, 20, .28);
+  background: #FBF3E0;
+}
+
+/* ---------- 节点卡（底部浮层） ---------- */
+.sheet {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  width: min(580px, calc(100% - 24px));
+  background: #FFFCF2; border: 2px solid #E4D5B8; border-radius: 18px;
+  box-shadow: 0 12px 36px rgba(60, 40, 10, .3);
+  padding: 14px 20px 16px;
+  z-index: 6;
+}
+.sheet h2 { margin: 8px 0 4px; font-size: 20px; }
+.sheet p { margin: 0 0 8px; font-size: 14px; line-height: 1.65; color: #6B5236; }
+#ncResult { font-weight: 700; color: #B0762A; }
+
+.badge {
+  display: inline-block; padding: 2px 10px; border-radius: 10px;
+  background: #8A7358; color: #fff; font-size: 12px; font-weight: 700;
+}
+.badge.kind-gain { background: #E0A93E; }
+.badge.kind-boost { background: #54B4E6; }
+.badge.kind-drag { background: #E58A55; }
+.badge.kind-quiz { background: #9C72D0; }
+.badge.kind-rest { background: #71B978; }
+
+/* ---------- 弹窗 ---------- */
+.modal {
+  position: fixed; inset: 0; z-index: 8;
+  background: rgba(60, 40, 10, .45);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+}
+.modal[hidden] { display: none; }
+.panel {
+  background: #FFFCF2; border-radius: 20px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, .32);
+  padding: 20px 24px 22px;
+  width: min(540px, 100%);
+  max-height: 90dvh; overflow-y: auto;
+}
+.panel h2 { margin: 8px 0 6px; font-size: 20px; }
+.panel.center { text-align: center; }
+.big { font-size: 54px; line-height: 1.2; }
+#qText { color: #8A7358; font-size: 13px; margin: 0 0 10px; }
+.question {
+  font-size: 17px; font-weight: 700;
+  background: #F4EAD3; border-radius: 12px; padding: 12px 14px;
+  margin: 0 0 10px;
+}
+.answer { font-size: 15px; font-weight: 700; color: #6FA353; margin: 0 0 10px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+#rulesmodal ul { text-align: left; color: #6B5236; font-size: 14px; line-height: 1.85; padding-left: 20px; margin: 8px 0 14px; }
+
+.primary, .warn {
+  min-height: 44px; padding: 10px 20px;
+  border: none; border-radius: 14px;
+  font-size: 15px; font-weight: 700; font-family: inherit;
+  color: #fff; cursor: pointer;
+}
+.primary { background: #E8A93C; box-shadow: 0 3px 0 #C9963C; }
+.warn { background: #E58A55; box-shadow: 0 3px 0 #C06A3B; }
+#qReveal {
+  min-height: 44px; padding: 10px 16px;
+  border: 1px solid #D8C9A8; border-radius: 14px;
+  background: #FFFCF2; color: #5B4632; font-size: 14px; font-family: inherit; cursor: pointer;
+}
+.primary:active, .warn:active { transform: translateY(2px); box-shadow: none; }
+.sheet .primary { margin-top: 2px; }
+
+/* ---------- ?print=1 满屏棋盘预览 ---------- */
+body.print-mode .back,
+body.print-mode #hud,
+body.print-mode .sheet,
+body.print-mode .modal { display: none !important; }
+body.print-mode #stage { padding: 0; }
+
+/* ---------- A4 横向满版打印 ---------- */
+@page { size: A4 landscape; margin: 0; }
+@media print {
+  html, body {
+    display: block; height: auto; margin: 0;
+    background: #fff; overflow: visible;
+  }
+  .back, #hud, .sheet, .modal { display: none !important; }
+  #stage { display: block; width: 297mm; height: 210mm; padding: 0; }
+  #board {
+    width: 297mm !important; height: 210mm !important;
+    border-radius: 0; box-shadow: none;
+  }
+}
+
+/* ---------- 移动端 ---------- */
+@media (max-width: 700px) {
+  #hud { padding: 8px 8px 8px 70px; gap: 6px; }
+  .pstat { display: none; }
+  #turnWrap { min-width: 110px; }
+  .dice { padding: 10px 14px; }
+  #toolbar button { padding: 8px 9px; font-size: 13px; }
+}

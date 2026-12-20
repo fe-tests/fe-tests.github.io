@@ -408,6 +408,19 @@
       "thumbnail": null,
       "createdAt": "2026-12-19 18:56:00",
       "updatedAt": "2026-12-19 19:55:00"
+    },
+    {
+      "title": "西游记·筋斗云飞行器",
+      "description": "亲子棋盘飞行游戏：筋斗云沿 100 节点西行路前进，掷骰子触发八十一难事件卡，支持双人轮流，A4 满版打印棋盘配实体骰子玩。",
+      "url": "examples/xiyouji-flyer/index.html",
+      "category": "game",
+      "emoji": "☁️",
+      "tags": ["game","canvas","亲子","西游记","棋盘","打印"],
+      "status": "stable",
+      "pinned": false,
+      "thumbnail": null,
+      "createdAt": "2026-12-20 18:04:57",
+      "updatedAt": "2026-12-20 18:50:00"
     }
   ]
 }

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!--
+  西游记·筋斗云飞行器（xiyouji-flyer）· 页面入口
+  创建：2026-12-20 18:04:57 · 由 tools/new-page.js 生成（--split：是）
+  文档：README.md（玩法与用法）· docs/design.md（设计）· docs/devlog.md（开发过程）
+  依赖：无（原生 HTML/CSS/JS，素材全部 Canvas 程序化生成 + emoji，零图片下载）。
+  路径约定：返回门户 href="/"；顶级共享资源 ../../assets/...；页面自身文件 ./js/... ./css/...
+  已拆分：入口只留骨架与样式，逻辑在 ./js/*.js（ES module，需 HTTP 访问，不能 file:// 直开）
+  模块：main 装配 · state 纯逻辑状态机 · nodes 节点数据 · layout 棋盘几何 · art 程序化画面
+        · render Canvas 渲染/打印分辨率 · ui DOM HUD 与动画 · input 键盘
+  打印：HUD「🖨 打印棋盘」或 Ctrl+P → @page A4 横向满版；?print=1 为满屏棋盘预览。
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>西游记·筋斗云飞行器</title>
+<link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+<a class="back" href="/">← 返回首页</a>
+
+<header id="hud">
+  <div class="player" id="pp0">
+    <span class="pem">🐵</span><span class="pname">孙悟空</span>
+    <span class="pstat" id="ps0">第 1 / 100 格</span><span class="pmerit" id="pm0">✨ 0</span>
+  </div>
+  <div id="turnWrap">
+    <div id="turnLabel">轮到：孙悟空</div>
+    <div id="logLine" aria-live="polite"></div>
+  </div>
+  <button id="diceBtn" class="dice"><span id="diceFace">🎲</span>掷骰子</button>
+  <div class="player" id="pp1">
+    <span class="pem">🐷</span><span class="pname">猪八戒</span>
+    <span class="pstat" id="ps1">第 1 / 100 格</span><span class="pmerit" id="pm1">✨ 0</span>
+  </div>
+  <div id="toolbar">
+    <button id="rulesBtn">📖 规则</button>
+    <button id="printBtn">🖨 打印棋盘</button>
+    <button id="restartBtn">↺ 重来</button>
+  </div>
+</header>
+
+<main id="stage">
+  <canvas id="board" aria-label="西游记西行棋盘：100 节点蛇形路径"></canvas>
+</main>
+
+<section id="nodecard" class="sheet" hidden aria-live="polite">
+  <span id="ncBadge" class="badge"></span>
+  <h2 id="ncTitle"></h2>
+  <p id="ncText"></p>
+  <p id="ncResult"></p>
+  <button id="ncNext" class="primary">继续 ▶</button>
+</section>
+
+<div id="quizmodal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="qTitle">
+  <div class="panel">
+    <span id="qBadge" class="badge kind-quiz"></span>
+    <h2 id="qTitle"></h2>
+    <p id="qText"></p>
+    <p id="qQuestion" class="question"></p>
+    <p id="qAnswer" class="answer" hidden></p>
+    <div class="row">
+      <button id="qReveal">👀 看答案</button>
+      <button id="qOk" class="primary">答对 +2</button>
+      <button id="qBad" class="warn">答错 −1</button>
+    </div>
+  </div>
+</div>
+
+<div id="overmodal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="ovTitle">
+  <div class="panel center">
+    <div class="big">🏆</div>
+    <h2 id="ovTitle"></h2>
+    <p id="ovText"></p>
+    <button id="ovAgain" class="primary">再来一局</button>
+  </div>
+</div>
+
+<div id="rulesmodal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+  <div class="panel">
+    <h2 id="rulesTitle">📖 玩法规则</h2>
+    <ul>
+      <li>两人轮流掷骰子（1–6 点），棋子沿云路前进，先到 / 到达 <b>节点 100·五圣成真</b> 即胜。</li>
+      <li>落点按圈色结算（图例印在棋盘底边）：
+        ✨ 得宝 / 🍵 休整 → <b>功德 +1</b>；💨 顺风 → <b>再前进 2 格</b>；
+        🌀 受阻 → <b>后退 1 格</b>；❓ 降妖问答 → 大人念题孩子口答，
+        <b>答对 +2、答错 −1</b>。</li>
+      <li>普通节点（棕圈）只讲央视动画版剧情故事，无效果。</li>
+      <li>顺风 / 受阻 / 问答的<b>二次落点不再触发效果</b>，只走格子。</li>
+      <li>功德是荣誉分：终点相同看功德；打印版规则与在线版完全一致，配实体骰子玩。</li>
+      <li>快捷键：空格/回车 掷骰或继续；问答 <b>1</b>=答对 <b>2</b>=答错；Esc 关本弹窗。</li>
+    </ul>
+    <button id="rulesClose" class="primary">知道了</button>
+  </div>
+</div>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
