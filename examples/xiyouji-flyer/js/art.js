@@ -234,6 +234,15 @@ function drawTile(ctx, node, opts = {}) {
     ctx.fillText('问', x + w - 28, y + 30);
   }
 
+  if (kind === 'boost' || kind === 'drag') { // 前进/后退角标：色底白字，彩打灰打都靠形状+字认
+    rr(ctx, x + w - 106, y + 12, 92, 36, 18);
+    ctx.fillStyle = ring;
+    ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `bold 24px ${FONT}`;
+    ctx.fillText(kind === 'boost' ? '进 +2' : '退 −1', x + w - 60, y + 31);
+  }
+
   const title = node.title; // 标题（按字数缩号）
   const len = title.length;
   ctx.font = `bold ${len <= 4 ? 29 : len === 5 ? 26 : len === 6 ? 23 : 20}px ${FONT}`;
