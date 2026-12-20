@@ -151,6 +151,9 @@ body.print-mode .sheet,
 body.print-mode .modal { display: none !important; }
 body.print-mode #stage { padding: 0; }
 
+/* 说明页：屏幕隐藏，打印时作为第 2 页输出（内容来自 template#rulesTpl） */
+#rulesprint { display: none; }
+
 /* ---------- A4 横向满版打印 ---------- */
 @page { size: A4 landscape; margin: 0; }
 @media print {
@@ -164,6 +167,13 @@ body.print-mode #stage { padding: 0; }
     width: 297mm !important; height: 210mm !important;
     border-radius: 0; box-shadow: none;
   }
+  #stage, #board { break-inside: avoid; }
+  #rulesprint {
+    display: block; break-before: page;
+    padding: 13mm 16mm; font-size: 12.5pt; line-height: 1.8;
+  }
+  #rulesprint h2 { font-size: 17pt; margin: 0 0 5mm; }
+  #rulesprint ul { columns: 2; column-gap: 12mm; margin: 0; padding-left: 6mm; }
 }
 
 /* ---------- 移动端 ---------- */

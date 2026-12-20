@@ -153,6 +153,14 @@ export function createUI(state) {
   els.rulesClose.addEventListener('click', () => show(els.rules, false));
   els.printBtn.addEventListener('click', () => window.print());
 
+  // 规则单一来源：template#rulesTpl → 屏幕弹窗 + 打印第 2 页说明
+  const rulesTpl = $('rulesTpl').content;
+  $('rulesBody').append(rulesTpl.cloneNode(true));
+  const rulesPrint = $('rulesprint');
+  const rulesHead = document.createElement('h2');
+  rulesHead.textContent = '📖 玩法规则与说明（打印第 2 页）';
+  rulesPrint.append(rulesHead, rulesTpl.cloneNode(true));
+
   updateHud();
   return { rollDice, continueTurn, answer, restart, updateHud, closeTop: () => show(els.rules, false) };
 }

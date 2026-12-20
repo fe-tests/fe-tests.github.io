@@ -15,6 +15,7 @@ export function createRenderer(canvas) {
     return { draw() {}, setPrintResolution() {} };
   }
   let printRes = false;
+  let lastState = null;
 
   function fit() {
     if (printRes) return; // 打印位图固定，CSS 由 @media print 接管
@@ -33,6 +34,7 @@ export function createRenderer(canvas) {
   }
 
   function draw(state) {
+    lastState = state;
     if (printRes) {
       if (canvas.width !== PAGE.w || canvas.height !== PAGE.h) {
         canvas.width = PAGE.w;
@@ -54,6 +56,8 @@ export function createRenderer(canvas) {
       canvas.height = PAGE.h;
       canvas.style.width = '297mm';
       canvas.style.height = '210mm';
+      // 改 bitmap 尺寸会清空画布，打印快照不等下一帧 rAF：同步重绘，否则打印空白
+      if (lastState) draw(lastState);
     } else {
       canvas.style.width = '';
       canvas.style.height = '';

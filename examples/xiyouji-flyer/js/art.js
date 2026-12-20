@@ -330,7 +330,7 @@ function drawBanner(ctx) {
   ctx.fillText('东土大唐 → 西天灵山', BANNER.x + BANNER.w - 56, BANNER.y + 138);
 }
 
-function drawLegend(ctx) {
+function drawLegend(ctx, players) {
   rr(ctx, LEGEND.x, LEGEND.y, LEGEND.w, LEGEND.h, 24);
   ctx.fillStyle = C.paper;
   ctx.fill();
@@ -341,15 +341,33 @@ function drawLegend(ctx) {
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'left';
   ctx.font = `bold 29px ${FONT}`;
-  const slot = 430;
+  const slot = 400;
   items.forEach((t, i) => {
     ctx.fillStyle = i === 5 ? C.sub : C.ink;
     ctx.fillText(t, LEGEND.x + 40 + i * slot, LEGEND.y + LEGEND.h / 2 + 2);
   });
-  ctx.textAlign = 'right';
-  ctx.font = `27px ${FONT}`;
+  // 打印版棋子：图例右端两个虚线圆，剪下即用
+  const y = LEGEND.y + LEGEND.h / 2 + 4;
+  players.forEach((p, i) => {
+    const x = LEGEND.x + 2420 + i * 128;
+    ctx.save();
+    ctx.strokeStyle = C.frame2;
+    ctx.lineWidth = 2;
+    ctx.setLineDash([7, 7]);
+    ctx.beginPath();
+    ctx.arc(x, y, 42, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+    ctx.save();
+    ctx.translate(x, y + 8);
+    ctx.scale(0.6, 0.6);
+    ctx.translate(-x, -(y + 8));
+    drawToken(ctx, x, y, p);
+    ctx.restore();
+  });
+  ctx.font = `bold 26px ${FONT}`;
   ctx.fillStyle = C.sub;
-  ctx.fillText('A4 横向 · 边距无 · 满版打印', LEGEND.x + LEGEND.w - 40, LEGEND.y + LEGEND.h / 2 + 2);
+  ctx.fillText('✂ 剪下棋子', LEGEND.x + 2680, y + 2);
 }
 
 /* 整页绘制：2970×2100 单位（调用方负责 ctx 变换） */
@@ -384,5 +402,5 @@ export function drawBoard(ctx, state) {
   for (const node of NODES) drawTile(ctx, node, { startTag: node.id === 1 });
   drawTokens(ctx, state);
   drawBanner(ctx);
-  drawLegend(ctx);
+  drawLegend(ctx, state.players);
 }

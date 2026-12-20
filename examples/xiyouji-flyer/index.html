@@ -45,6 +45,8 @@
   <canvas id="board" aria-label="西游记西行棋盘：100 节点蛇形路径"></canvas>
 </main>
 
+<section id="rulesprint" aria-hidden="true"></section>
+
 <section id="nodecard" class="sheet" hidden aria-live="polite">
   <span id="ncBadge" class="badge"></span>
   <h2 id="ncTitle"></h2>
@@ -80,20 +82,26 @@
 <div id="rulesmodal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
   <div class="panel">
     <h2 id="rulesTitle">📖 玩法规则</h2>
-    <ul>
-      <li>两人轮流掷骰子（1–6 点），棋子沿云路前进，先到 / 到达 <b>节点 100·五圣成真</b> 即胜。</li>
-      <li>落点按圈色结算（图例印在棋盘底边）：
-        ✨ 得宝 / 🍵 休整 → <b>功德 +1</b>；💨 顺风 → <b>再前进 2 格</b>；
-        🌀 受阻 → <b>后退 1 格</b>；❓ 降妖问答 → 大人念题孩子口答，
-        <b>答对 +2、答错 −1</b>。</li>
-      <li>普通节点（棕圈）只讲央视动画版剧情故事，无效果。</li>
-      <li>顺风 / 受阻 / 问答的<b>二次落点不再触发效果</b>，只走格子。</li>
-      <li>功德是荣誉分：终点相同看功德；打印版规则与在线版完全一致，配实体骰子玩。</li>
-      <li>快捷键：空格/回车 掷骰或继续；问答 <b>1</b>=答对 <b>2</b>=答错；Esc 关本弹窗。</li>
-    </ul>
+    <div id="rulesBody"></div>
     <button id="rulesClose" class="primary">知道了</button>
   </div>
 </div>
+
+<template id="rulesTpl">
+  <ul>
+    <li>两人轮流掷骰子（1–6 点），棋子沿云路前进，先到 / 到达 <b>节点 100·五圣成真</b> 即胜。</li>
+    <li>落点按圈色结算（图例印在棋盘底边）：
+      ✨ 得宝 / 🍵 休整 → <b>功德 +1</b>；💨 顺风 → <b>再前进 2 格</b>；
+      🌀 受阻 → <b>后退 1 格</b>；❓ 降妖问答 → 大人念题孩子口答，
+      <b>答对 +2、答错 −1</b>。</li>
+    <li>普通节点（棕圈）只讲央视动画版剧情故事，无效果。</li>
+    <li>顺风 / 受阻 / 问答的<b>二次落点不再触发效果</b>，只走格子。</li>
+    <li>功德是荣誉分：终点相同看功德；打印版规则与在线版完全一致。</li>
+    <li>快捷键：空格/回车 掷骰或继续；问答 <b>1</b>=答对 <b>2</b>=答错；Esc 关弹窗。</li>
+    <li>打印版：A4 横向、边距无（或缩放 100%），单页满版；棋子沿图例右端两个虚线圆剪下，配实体骰子玩。</li>
+    <li>本页即说明页：在线版点 HUD「📖 规则」看到同样内容；六种格子效果的图例印在第 1 页棋盘底边。</li>
+  </ul>
+</template>
 
 <script type="module" src="./js/main.js"></script>
 </body>

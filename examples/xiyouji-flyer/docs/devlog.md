@@ -11,6 +11,7 @@
 | 2026-12-20 18:2x | 修正 `js/nodes.js` 数据：82 特殊 + 18 普通 → 19 普通 + 81 特殊（97 晒经石 S→P，修 96 标题错字） | 注释与 META 声称 19+81 八十一难，数据必须自洽 | grep 复核 81 个 S、29 道问答 |
 | 2026-12-20 18:3x | 完整实现：layout/state/art/render/ui/input/main 七模块 + `css/main.css` 打印满版 + `tools/selftest.mjs` | 核心玩法与 A4 打印一次做完 | 自检 29/29 通过；无头截图目检棋盘满版（`tools/out/screen.png`） |
 | 2026-12-20 18:5x | 打印链路验证：`?print=1` DOM 满屏形态 + `@page`/`@media print` 297×210mm `!important` 复核 | 无头 Chrome 落盘被沙箱拒，PDF 拿不到，改验证机制本身 | 打印态类名、位图切换（`beforeprint`）、mm 尺寸全部确认 |
+| 2026-12-20 19:1x | 修用户反馈「打印空白」：`setPrintResolution(true)` 改尺寸后**同步重绘**；打印加第 2 页规则说明（`template#rulesTpl` 单一来源 → 规则弹窗 + `#rulesprint`）；图例右端加两枚可剪棋子 | 打印快照不等下一帧 rAF，画布被改尺寸清空即空白；说明要能看也能印 | CDP 验证：printToPDF 2 页、MediaBox 841.9×595pt（A4 横向）、内嵌位图 100 个；打印媒体截图目检两页均满版 |
 
 ## 踩坑与解法
 
@@ -19,6 +20,7 @@
 - **现象**：`--screenshot=path` / `--print-to-pdf=path` 带值形式在本机 Chrome 报「Multiple targets are not supported in headless mode」。**解法**：用无值形式 + 工作目录决定落盘文件名（能写盘时）。**影响面**：仅本机验证脚本。
 - **现象**：初版 `nodes.js` 特殊格 82 个、普通 18 个，与 META「19+81」矛盾。**根因**：逐集手写时把「晒经石」也算了一难。**解法**：97 降为普通格；以 `state.nodes` 过滤计数做自检断言。**影响面**：问答/事件卡数量随之定型为 29 题。
 - **坐标系**：逻辑单位恒为 2970×2100（0.1mm），屏幕模式 `canvas.width = cssW × dpr` 后用 `k = canvas.width / PAGE.w` 一次性 `setTransform`，美术代码只写逻辑单位；打印模式位图直接 2970×2100、CSS 交 `@media print` 的 mm `!important`，两条路径共用同一套绘制代码。
+- **现象**：用户真机打印全空白（屏幕看棋盘正常）。**根因**：`canvas.width = …` 会清空位图，重绘排在下一个 rAF；Chrome 打印快照在 `beforeprint` 同一任务内取画布，拿到的就是空位图。**解法**：`setPrintResolution(true)` 里 resize 后立即用缓存的 `lastState` 同步重绘。**影响面**：仅打印/`?print=1` 路径；验证用 `tools/out/cdp-check.mjs`（CDP `Page.printToPDF`，node 落盘绕开 chrome 写盘沙箱限制）。
 
 ## 性能与兼容性记录
 
