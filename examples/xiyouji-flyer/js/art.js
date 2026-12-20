@@ -11,9 +11,9 @@ const C = {
   ink: '#5B4632', sub: '#8A7358', gold: '#C9963C', frame: '#C9A05A', frame2: '#DCC08C',
   skyTop: '#FFE3A6', skyMid: '#FFF6E2', skyBot: '#D9EDFB',
   paper: 'rgba(255,252,242,.82)', tile: '#FFFCF2', tileEdge: '#D8C9A8',
-  gain: '#E0A93E', boost: '#54B4E6', drag: '#E58A55', quiz: '#9C72D0', rest: '#71B978', plain: '#B9A57F',
+  gain: '#E0A93E', boost: '#54B4E6', drag: '#E58A55', rps: '#9C72D0', rest: '#71B978', plain: '#B9A57F',
 };
-const RING = { gain: C.gain, boost: C.boost, drag: C.drag, quiz: C.quiz, rest: C.rest, plain: C.plain };
+const RING = { gain: C.gain, boost: C.boost, drag: C.drag, rps: C.rps, rest: C.rest, plain: C.plain };
 
 /* 节点图标：按 title+text 关键词匹配，首个命中生效；未命中走兜底 */
 const ICONS = [
@@ -221,26 +221,26 @@ function drawTile(ctx, node, opts = {}) {
   ctx.font = `bold 25px ${FONT}`;
   ctx.fillText(String(node.id), x + 30, y + 32);
 
-  if (kind === 'quiz') { // 问答角标
+  if (kind === 'rps') { // 猜拳角标
     ctx.beginPath();
     ctx.arc(x + w - 28, y + 28, 17, 0, Math.PI * 2);
     ctx.fillStyle = '#FFFFFF';
     ctx.fill();
-    ctx.strokeStyle = C.quiz;
+    ctx.strokeStyle = C.rps;
     ctx.lineWidth = 3;
     ctx.stroke();
-    ctx.font = `19px ${FONT}`;
-    ctx.fillStyle = C.quiz;
-    ctx.fillText('问', x + w - 28, y + 30);
+    ctx.font = `20px ${FONT}`;
+    ctx.fillStyle = C.rps;
+    ctx.fillText('✊', x + w - 28, y + 30);
   }
 
-  if (kind === 'boost' || kind === 'drag') { // 前进/后退角标：色底白字，彩打灰打都靠形状+字认
+  if (kind === 'boost' || kind === 'drag') { // 前进/后退角标：纯符号幅度，彩打灰打都靠形状+数字认
     rr(ctx, x + w - 106, y + 12, 92, 36, 18);
     ctx.fillStyle = ring;
     ctx.fill();
     ctx.fillStyle = '#FFFFFF';
     ctx.font = `bold 24px ${FONT}`;
-    ctx.fillText(kind === 'boost' ? '进 +2' : '退 −1', x + w - 60, y + 31);
+    ctx.fillText(kind === 'boost' ? `+${node.effect.move}` : `−${-node.effect.move}`, x + w - 60, y + 31);
   }
 
   const title = node.title; // 标题（按字数缩号）
@@ -346,7 +346,7 @@ function drawLegend(ctx, players) {
   ctx.strokeStyle = C.frame2;
   ctx.lineWidth = 3;
   ctx.stroke();
-  const items = ['gain', 'boost', 'drag', 'quiz', 'rest', 'plain'].map((k) => `${EFFECT_INFO[k].icon} ${EFFECT_INFO[k].label}`);
+  const items = ['gain', 'boost', 'drag', 'rps', 'rest', 'plain'].map((k) => `${EFFECT_INFO[k].icon} ${EFFECT_INFO[k].label}`);
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'left';
   ctx.font = `bold 29px ${FONT}`;

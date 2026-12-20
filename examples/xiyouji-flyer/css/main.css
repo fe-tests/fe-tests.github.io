@@ -97,7 +97,7 @@ body {
 .badge.kind-gain { background: #E0A93E; }
 .badge.kind-boost { background: #54B4E6; }
 .badge.kind-drag { background: #E58A55; }
-.badge.kind-quiz { background: #9C72D0; }
+.badge.kind-rps { background: #9C72D0; }
 .badge.kind-rest { background: #71B978; }
 
 /* ---------- 弹窗 ---------- */
@@ -118,14 +118,20 @@ body {
 .panel h2 { margin: 8px 0 6px; font-size: 20px; }
 .panel.center { text-align: center; }
 .big { font-size: 54px; line-height: 1.2; }
-#qText { color: #8A7358; font-size: 13px; margin: 0 0 10px; }
+#rpsText { color: #8A7358; font-size: 13px; margin: 0 0 10px; }
 .question {
   font-size: 17px; font-weight: 700;
   background: #F4EAD3; border-radius: 12px; padding: 12px 14px;
   margin: 0 0 10px;
 }
-.answer { font-size: 15px; font-weight: 700; color: #6FA353; margin: 0 0 10px; }
 .row { display: flex; gap: 8px; flex-wrap: wrap; }
+#rpsRow button {
+  flex: 1; min-height: 52px;
+  border: 1px solid #D8C9A8; border-radius: 14px;
+  background: #FFFCF2; color: #5B4632;
+  font-size: 18px; font-weight: 700; font-family: inherit; cursor: pointer;
+}
+#rpsRow button:hover { background: #F4EAD3; }
 #rulesmodal ul { text-align: left; color: #6B5236; font-size: 14px; line-height: 1.85; padding-left: 20px; margin: 8px 0 14px; }
 
 .primary, .warn {
@@ -136,11 +142,6 @@ body {
 }
 .primary { background: #E8A93C; box-shadow: 0 3px 0 #C9963C; }
 .warn { background: #E58A55; box-shadow: 0 3px 0 #C06A3B; }
-#qReveal {
-  min-height: 44px; padding: 10px 16px;
-  border: 1px solid #D8C9A8; border-radius: 14px;
-  background: #FFFCF2; color: #5B4632; font-size: 14px; font-family: inherit; cursor: pointer;
-}
 .primary:active, .warn:active { transform: translateY(2px); box-shadow: none; }
 .sheet .primary { margin-top: 2px; }
 

@@ -1,7 +1,7 @@
-/* 西游记·筋斗云飞行器（xiyouji-flyer）· UI 层：HUD、骰子与逐格动画、节点卡、问答、结算、规则
+/* 西游记·筋斗云飞行器（xiyouji-flyer）· UI 层：HUD、骰子与逐格动画、节点卡、猜拳、结算、规则
  * 状态机在 state.js（纯逻辑），这里只管 DOM 与动画编排：动画完才把结算卡/弹窗亮出来。 */
 
-import { EFFECT_INFO } from './state.js';
+import { rpsWinner } from './state.js';
 
 const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 
@@ -13,15 +13,15 @@ export function createUI(state) {
     diceBtn: $('diceBtn'), diceFace: $('diceFace'),
     nodecard: $('nodecard'), ncBadge: $('ncBadge'), ncTitle: $('ncTitle'),
     ncText: $('ncText'), ncResult: $('ncResult'), ncNext: $('ncNext'),
-    quiz: $('quizmodal'), qBadge: $('qBadge'), qTitle: $('qTitle'), qText: $('qText'),
-    qQuestion: $('qQuestion'), qAnswer: $('qAnswer'), qReveal: $('qReveal'),
-    qOk: $('qOk'), qBad: $('qBad'),
+    rps: $('rpsmodal'), rpsBadge: $('rpsBadge'), rpsTitle: $('rpsTitle'),
+    rpsText: $('rpsText'), rpsPrompt: $('rpsPrompt'), rpsRow: $('rpsRow'),
     over: $('overmodal'), ovTitle: $('ovTitle'), ovText: $('ovText'), ovAgain: $('ovAgain'),
     rules: $('rulesmodal'), rulesBtn: $('rulesBtn'), rulesClose: $('rulesClose'),
     printBtn: $('printBtn'), restartBtn: $('restartBtn'),
   };
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let timers = [];
+  let hands = []; // 猜拳已收手势（至多两只）
   const later = (fn, ms) => { timers.push(setTimeout(fn, ms)); };
   const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
 
@@ -74,16 +74,15 @@ export function createUI(state) {
       els.ncResult.hidden = !state.lastResult;
       show(els.nodecard, true);
       els.ncNext.focus();
-    } else if (state.phase === 'quiz') {
-      const q = state.quiz;
-      els.qBadge.textContent = `#${q.id} · 降妖问答`;
-      els.qTitle.textContent = q.title;
-      els.qText.textContent = q.text;
-      els.qQuestion.textContent = `❓ ${q.effect.q}`;
-      els.qAnswer.textContent = `答案：${q.effect.a}`;
-      show(els.qAnswer, false);
-      show(els.quiz, true);
-      els.qReveal.focus();
+    } else if (state.phase === 'rps') {
+      const q = state.duel;
+      els.rpsBadge.textContent = `#${q.id} · 降妖猜拳`;
+      els.rpsTitle.textContent = q.title;
+      els.rpsText.textContent = q.text;
+      hands = [];
+      promptPicker(state.turn);
+      show(els.rps, true);
+      els.rpsRow.querySelector('button').focus();
     } else if (state.phase === 'over') {
       const w = state.players[state.winner];
       els.ovTitle.textContent = `${w.emoji} ${w.name} 取经圆满！`;
@@ -125,17 +124,26 @@ export function createUI(state) {
     updateHud();
   }
 
-  function answer(ok) {
-    if (state.phase !== 'quiz') return;
-    show(els.quiz, false);
-    state.answer(ok);
+  function promptPicker(pi) {
+    const p = state.players[pi];
+    els.rpsPrompt.textContent = `${p.emoji} ${p.name} 出手：1 拳 / 2 剪 / 3 布`;
+  }
+
+  /* 收双方手势 → rpsWinner 判胜者下标（0=先出手者）→ 映射回玩家下标 */
+  function pick(hand) {
+    if (state.phase !== 'rps' || hands.length > 1) return;
+    hands.push(hand);
+    if (hands.length === 1) { promptPicker(1 - state.turn); return; }
+    show(els.rps, false);
+    const w = rpsWinner(hands[0], hands[1]);
+    state.rps(w == null ? null : w === 0 ? state.turn : 1 - state.turn);
     showPhase();
   }
 
   function restart() {
     clearTimers();
     show(els.nodecard, false);
-    show(els.quiz, false);
+    show(els.rps, false);
     show(els.over, false);
     show(els.rules, false);
     state.restart();
@@ -144,9 +152,7 @@ export function createUI(state) {
 
   els.diceBtn.addEventListener('click', rollDice);
   els.ncNext.addEventListener('click', continueTurn);
-  els.qReveal.addEventListener('click', () => show(els.qAnswer, true));
-  els.qOk.addEventListener('click', () => answer(true));
-  els.qBad.addEventListener('click', () => answer(false));
+  els.rpsRow.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => pick(+b.dataset.hand)));
   els.ovAgain.addEventListener('click', restart);
   els.restartBtn.addEventListener('click', restart);
   els.rulesBtn.addEventListener('click', () => { show(els.rules, true); els.rulesClose.focus(); });
@@ -162,5 +168,5 @@ export function createUI(state) {
   rulesPrint.append(rulesHead, rulesTpl.cloneNode(true));
 
   updateHud();
-  return { rollDice, continueTurn, answer, restart, updateHud, closeTop: () => show(els.rules, false) };
+  return { rollDice, continueTurn, pick, restart, updateHud, closeTop: () => show(els.rules, false) };
 }

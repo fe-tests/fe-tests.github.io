@@ -1,4 +1,4 @@
-/* 西游记·筋斗云飞行器（xiyouji-flyer）· 数据与状态机：回合、骰子、八十一难效果、问答、胜负
+/* 西游记·筋斗云飞行器（xiyouji-flyer）· 数据与状态机：回合、骰子、八十一难效果、猜拳、胜负
  * 纯逻辑，不碰 DOM（Node 可直跑自检，见 tools/selftest.mjs）。 */
 
 import { NODES } from './nodes.js';
@@ -7,12 +7,18 @@ import { NODES } from './nodes.js';
 
 export const EFFECT_INFO = {
   gain: { icon: '✨', label: '功德 +1' },
-  boost: { icon: '💨', label: '顺风 · 前进 2' },
-  drag: { icon: '🌀', label: '受阻 · 后退 1' },
-  quiz: { icon: '❓', label: '问答 · 对 +2 / 错 −1' },
+  boost: { icon: '💨', label: '顺风 · 前进 2~4' },
+  drag: { icon: '🌀', label: '受阻 · 后退 1~3' },
+  rps: { icon: '✊', label: '猜拳 · 胜 +1 / 负 −1' },
   rest: { icon: '🍵', label: '休整 · 功德 +1' },
   plain: { icon: '☁️', label: '剧情节点' },
 };
+
+/* 石头剪子布：0 拳 1 剪 2 布；返回胜者下标或 null（平局） */
+export function rpsWinner(h1, h2) {
+  if (h1 === h2) return null;
+  return (h1 + 1) % 3 === h2 ? 0 : 1;
+}
 
 export const PLAYERS = [
   { name: '孙悟空', emoji: '🐵', color: '#E8A93C', cloud: '#F7CE6B' },
@@ -25,14 +31,14 @@ export function createState(opts = {}) {
   const nodeAt = (pos) => NODES[pos - 1];
 
   const s = {
-    phase: 'idle', // idle | rolling | moving | event | quiz | over
+    phase: 'idle', // idle | rolling | moving | event | rps | over
     t: 0,
     turn: 0,
     dice: 0,
     winner: -1,
     lastNode: null, // 本次落点节点（结算卡用）
     lastResult: '', // 效果结果文案
-    quiz: null, // 待判定的问答节点
+    duel: null, // 待判定的猜拳节点
     players: PLAYERS.map((p) => ({ ...p, pos: 1, merit: 0 })),
     view: PLAYERS.map(() => ({ pos: 1 })), // 显示位置（动画插值），与逻辑 pos 分离
     log: [],
@@ -72,7 +78,7 @@ export function createState(opts = {}) {
     resolveLanding();
   };
 
-  /* 落点结算：普通节点出剧情卡；特殊节点按固定效果结算；问答节点等判定 */
+  /* 落点结算：普通节点出剧情卡；特殊节点按效果结算；猜拳节点等双方出手 */
   function resolveLanding() {
     const p = s.players[s.turn];
     const node = nodeAt(p.pos);
@@ -88,26 +94,30 @@ export function createState(opts = {}) {
       s.lastResult = `${EFFECT_INFO[e.type].icon} ${EFFECT_INFO[e.type].label}${e.label ? ` · ${e.label}` : ''}`;
       s.phase = 'event';
     } else if (e.type === 'boost' || e.type === 'drag') {
-      s.lastResult = `${EFFECT_INFO[e.type].icon} ${EFFECT_INFO[e.type].label}`;
+      s.lastResult = `${EFFECT_INFO[e.type].icon} ${e.type === 'boost'
+        ? `顺风 · 前进 ${e.move} 格` : `受阻 · 后退 ${-e.move} 格`}`;
       moveTo(s.turn, e.move); // 顺风/受阻的二次落点不再触发效果（design.md §7）
       if (s.phase !== 'over') s.phase = 'event';
-    } else if (e.type === 'quiz') {
-      s.quiz = node;
-      s.phase = 'quiz';
+    } else if (e.type === 'rps') {
+      s.duel = node;
+      s.phase = 'rps';
     }
     note(`${p.name} 来到 ${node.id}·${node.title}`);
   }
 
-  /* 问答判定（家长按键）：对 +2 / 错 −1 */
-  s.answer = function (correct) {
-    if (s.phase !== 'quiz') return;
-    const e = s.quiz.effect;
-    s.lastResult = correct
-      ? `❓ 答对啦！${EFFECT_INFO.quiz.icon} 前进 2 格`
-      : `❓ 答错了，${EFFECT_INFO.drag.icon} 后退 1 格`;
-    s.quiz = null;
-    moveTo(s.turn, correct ? e.okMove : e.badMove);
-    if (s.phase !== 'over') s.phase = 'event';
+  /* 猜拳判定（UI 收双方手势）：胜 +1 / 负 −1（功德不低于 0）/ 平局不变 */
+  s.rps = function (winner) {
+    if (s.phase !== 'rps') return;
+    if (winner == null) {
+      s.lastResult = '✊ 平局，功德不变';
+    } else {
+      const w = s.players[winner], l = s.players[1 - winner];
+      w.merit += 1;
+      l.merit = Math.max(0, l.merit - 1);
+      s.lastResult = `✊ ${w.name} 猜拳胜：功德 +1 ／ ${l.name} −1`;
+    }
+    s.duel = null;
+    s.phase = 'event';
   };
 
   /* 继续 → 换下一位 */
@@ -127,7 +137,7 @@ export function createState(opts = {}) {
     s.winner = -1;
     s.lastNode = null;
     s.lastResult = '';
-    s.quiz = null;
+    s.duel = null;
     s.log = [];
     for (const p of s.players) { p.pos = 1; p.merit = 0; }
     for (const v of s.view) v.pos = 1;

@@ -55,17 +55,16 @@
   <button id="ncNext" class="primary">继续 ▶</button>
 </section>
 
-<div id="quizmodal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="qTitle">
+<div id="rpsmodal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="rpsTitle">
   <div class="panel">
-    <span id="qBadge" class="badge kind-quiz"></span>
-    <h2 id="qTitle"></h2>
-    <p id="qText"></p>
-    <p id="qQuestion" class="question"></p>
-    <p id="qAnswer" class="answer" hidden></p>
-    <div class="row">
-      <button id="qReveal">👀 看答案</button>
-      <button id="qOk" class="primary">答对 +2</button>
-      <button id="qBad" class="warn">答错 −1</button>
+    <span id="rpsBadge" class="badge kind-rps"></span>
+    <h2 id="rpsTitle"></h2>
+    <p id="rpsText"></p>
+    <p id="rpsPrompt" class="question"></p>
+    <div class="row" id="rpsRow">
+      <button data-hand="0">✊ 拳</button>
+      <button data-hand="1">✌️ 剪</button>
+      <button data-hand="2">✋ 布</button>
     </div>
   </div>
 </div>
@@ -91,13 +90,13 @@
   <ul>
     <li>两人轮流掷骰子（1–6 点），棋子沿云路前进，先到 / 到达 <b>节点 100·五圣成真</b> 即胜。</li>
     <li>落点按圈色结算（图例印在棋盘底边）：
-      ✨ 得宝 / 🍵 休整 → <b>功德 +1</b>；💨 顺风 → <b>再前进 2 格</b>；
-      🌀 受阻 → <b>后退 1 格</b>；❓ 降妖问答 → 大人念题孩子口答，
-      <b>答对 +2、答错 −1</b>。</li>
+      ✨ 得宝 / 🍵 休整 → <b>功德 +1</b>；💨 顺风 → <b>再前进 2~4 格</b>；
+      🌀 受阻 → <b>后退 1~3 格</b>；✊ 降妖猜拳 → 两人同时出拳/剪/布，
+      <b>胜 +1、负 −1、平局不变</b>（打印版喊「三二一」一起出）。</li>
     <li>普通节点（棕圈）只讲央视动画版剧情故事，无效果。</li>
-    <li>顺风 / 受阻 / 问答的<b>二次落点不再触发效果</b>，只走格子。</li>
+    <li>顺风 / 受阻的<b>二次落点不再触发效果</b>，只走格子。</li>
     <li>功德是荣誉分：终点相同看功德；打印版规则与在线版完全一致。</li>
-    <li>快捷键：空格/回车 掷骰或继续；问答 <b>1</b>=答对 <b>2</b>=答错；Esc 关弹窗。</li>
+    <li>快捷键：空格/回车 掷骰或继续；猜拳 <b>1</b>=拳 <b>2</b>=剪 <b>3</b>=布；Esc 关弹窗。</li>
     <li>打印版：A4 横向、边距无（或缩放 100%），单页满版；棋子沿图例右端两个虚线圆剪下，配实体骰子玩。</li>
     <li>本页即说明页：在线版点 HUD「📖 规则」看到同样内容；六种格子效果的图例印在第 1 页棋盘底边。</li>
   </ul>
