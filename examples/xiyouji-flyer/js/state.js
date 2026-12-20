@@ -10,6 +10,7 @@ export const EFFECT_INFO = {
   boost: { icon: '💨', label: '顺风 · 前进 2~4' },
   drag: { icon: '🌀', label: '受阻 · 后退 1~3' },
   rps: { icon: '✊', label: '猜拳 · 胜 +1 / 负 −1' },
+  again: { icon: '🎲', label: '再掷 · 再掷一次' },
   rest: { icon: '🍵', label: '休整 · 功德 +1' },
   plain: { icon: '☁️', label: '剧情节点' },
 };
@@ -39,6 +40,7 @@ export function createState(opts = {}) {
     lastNode: null, // 本次落点节点（结算卡用）
     lastResult: '', // 效果结果文案
     duel: null, // 待判定的猜拳节点
+    extraRoll: false, // 再掷奖励：next() 不换人
     players: PLAYERS.map((p) => ({ ...p, pos: 1, merit: 0 })),
     view: PLAYERS.map(() => ({ pos: 1 })), // 显示位置（动画插值），与逻辑 pos 分离
     log: [],
@@ -101,6 +103,10 @@ export function createState(opts = {}) {
     } else if (e.type === 'rps') {
       s.duel = node;
       s.phase = 'rps';
+    } else if (e.type === 'again') {
+      s.extraRoll = true;
+      s.lastResult = `🎲 ${EFFECT_INFO.again.label}：继续后 ${s.players[s.turn].name} 再掷一次`;
+      s.phase = 'event';
     }
     note(`${p.name} 来到 ${node.id}·${node.title}`);
   }
@@ -123,7 +129,8 @@ export function createState(opts = {}) {
   /* 继续 → 换下一位 */
   s.next = function () {
     if (s.phase === 'over' || s.phase !== 'event') return;
-    s.turn = 1 - s.turn;
+    if (s.extraRoll) s.extraRoll = false; // 再掷：同一玩家继续掷，不换人
+    else s.turn = 1 - s.turn;
     s.phase = 'idle';
     s.dice = 0;
     s.lastNode = null;
@@ -138,6 +145,7 @@ export function createState(opts = {}) {
     s.lastNode = null;
     s.lastResult = '';
     s.duel = null;
+    s.extraRoll = false;
     s.log = [];
     for (const p of s.players) { p.pos = 1; p.merit = 0; }
     for (const v of s.view) v.pos = 1;

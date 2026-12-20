@@ -98,6 +98,7 @@ body {
 .badge.kind-boost { background: #54B4E6; }
 .badge.kind-drag { background: #E58A55; }
 .badge.kind-rps { background: #9C72D0; }
+.badge.kind-again { background: #2E9E9B; }
 .badge.kind-rest { background: #71B978; }
 
 /* ---------- 弹窗 ---------- */
@@ -133,6 +134,8 @@ body {
 }
 #rpsRow button:hover { background: #F4EAD3; }
 #rulesmodal ul { text-align: left; color: #6B5236; font-size: 14px; line-height: 1.85; padding-left: 20px; margin: 8px 0 14px; }
+#rulesmodal h3 { margin: 12px 0 4px; font-size: 15px; }
+#rulesmodal h3:first-of-type { margin-top: 0; }
 
 .primary, .warn {
   min-height: 44px; padding: 10px 20px;
@@ -171,9 +174,11 @@ body.print-mode #stage { padding: 0; }
   #stage, #board { break-inside: avoid; }
   #rulesprint {
     display: block; break-before: page;
-    padding: 13mm 16mm; font-size: 12.5pt; line-height: 1.8;
+    padding: 10mm 16mm; font-size: 12pt; line-height: 1.6;
   }
-  #rulesprint h2 { font-size: 17pt; margin: 0 0 5mm; }
+  #rulesprint h2 { font-size: 16pt; margin: 0 0 3mm; }
+  #rulesprint h3 { font-size: 12.5pt; margin: 3mm 0 1.5mm; break-after: avoid; }
+  #rulesprint h3:first-of-type { margin-top: 0; }
   #rulesprint ul { columns: 2; column-gap: 12mm; margin: 0; padding-left: 6mm; }
 }
 

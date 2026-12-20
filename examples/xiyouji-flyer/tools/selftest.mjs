@@ -35,10 +35,11 @@ console.log('xiyouji-flyer selftest');
   const plain = NODES.filter((n) => n.kind === 'plain');
   ok(special.length === 81 && META.special === 81 && META.total === 100, '特殊节点 81 个（八十一难）');
   ok(plain.length === 19, '剧情节点 19 个');
-  ok(special.every((n) => n.effect && ['gain', 'boost', 'drag', 'rps', 'rest'].includes(n.effect.type)),
+  ok(special.every((n) => n.effect && ['gain', 'boost', 'drag', 'rps', 'again', 'rest'].includes(n.effect.type)),
     '特殊节点效果类型合法');
   const rpsNodes = special.filter((n) => n.effect.type === 'rps');
-  ok(rpsNodes.length === 29, `降妖猜拳 29 处（实际 ${rpsNodes.length}）`);
+  ok(rpsNodes.length === 20, `降妖猜拳 20 处（实际 ${rpsNodes.length}）`);
+  ok(special.filter((n) => n.effect.type === 'again').length === 9, '再掷 9 处（自猜拳分出）');
   ok(special.filter((n) => n.effect.type === 'boost').every((n) => n.effect.move >= 2 && n.effect.move <= 4),
     '顺风幅度 2~4 格');
   ok(special.filter((n) => n.effect.type === 'drag').every((n) => n.effect.move >= -3 && n.effect.move <= -1),
@@ -101,6 +102,16 @@ console.log('xiyouji-flyer selftest');
   t.players[0].pos = 12;
   t.roll(); t.beginMove(); t.rps(null);
   ok(t.players[0].merit === 0 && t.players[1].merit === 0, '平局功德不变');
+}
+
+// 5b) 再掷节点：🎲 继续后同一玩家再掷，不换人
+{
+  const s = createState({ rng: diceRng(3) });
+  s.players[0].pos = 18; // 18+3=21（再掷）
+  s.roll(); s.beginMove();
+  ok(s.phase === 'event' && s.extraRoll === true, '再掷节点出结果卡');
+  s.next();
+  ok(s.turn === 0 && s.phase === 'idle' && s.extraRoll === false, '再掷：同一玩家继续掷，不换人');
 }
 
 // 6) 胜负：越过 100 按到达算胜，结束后 next 无效
