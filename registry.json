@@ -421,6 +421,19 @@
       "thumbnail": null,
       "createdAt": "2026-12-20 18:04:57",
       "updatedAt": "2026-12-20 19:44:00"
+    },
+    {
+      "title": "天龙八部 · 像素江湖",
+      "description": "2.5D 像素单机 RPG：三主角任选，无量山·少林·聚贤庄历练，回合制战斗与内功招式成长，移动端友好",
+      "url": "examples/tianlong-rpg/index.html",
+      "category": "game",
+      "emoji": "⚔️",
+      "tags": ["game","canvas","rpg","pixel","mobile"],
+      "status": "experimental",
+      "pinned": false,
+      "thumbnail": null,
+      "createdAt": "2026-12-21 21:37:57",
+      "updatedAt": "2026-12-21 21:37:57"
     }
   ]
 }

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<!--
+  天龙八部 · 像素江湖（tianlong-rpg）· 页面入口
+  创建：2026-12-21 21:37:57 · 由 tools/new-page.js 生成（--split：是）
+  文档：README.md（玩法与用法）· docs/design.md（设计）· docs/devlog.md（开发过程）
+  依赖：无（原生 HTML/CSS/JS，素材全部 Canvas 程序化生成，零图片/音频文件）
+  路径约定：返回门户 href="/"；顶级共享资源 ../../assets/...；页面自身文件 ./js/... ./css/...
+  已拆分：入口只留骨架与首屏样式，逻辑在 ./js/*.js（ES module，需 HTTP 访问，不能 file:// 直开）
+  模块：main 装配 · state 纯逻辑（ENGINE 锚点）· data/maps/story 数据 · sprites 像素烘焙
+        · render Canvas 渲染 · input 键盘+触控 · audio WebAudio 音效
+  移动端：虚拟方向盘 + A/B（pointer:coarse 时显示），横竖屏自适应，触控目标 ≥44px。
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="description" content="2.5D 像素风单机 RPG：三主角任选，无量山·少林·聚贤庄历练，回合制战斗与内功招式成长">
+<title>天龙八部 · 像素江湖</title>
+<link rel="stylesheet" href="./css/main.css">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: #10141c; color: #e7eaf0; font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; overflow: hidden; }
+</style>
+</head>
+<body>
+<a class="back" href="/">← 返回首页</a>
+
+<div id="app">
+  <header id="hud" hidden>
+    <div id="hudLeft">
+      <span id="hudChapter"></span>
+      <span id="hudChar"></span>
+    </div>
+    <div id="hudBars">
+      <div class="bar hp"><i id="hpFill"></i><em id="hpText"></em></div>
+      <div class="bar mp"><i id="mpFill"></i><em id="mpText"></em></div>
+      <span id="hudGold">💰 0</span>
+    </div>
+    <div id="hudBtns">
+      <button id="btnMenu" aria-label="菜单">☰</button>
+      <button id="btnMute" aria-label="声音开关">🔊</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <canvas id="cv" aria-label="游戏画面：像素地图与战斗"></canvas>
+  </main>
+
+  <div id="controls">
+    <div id="dpad" aria-label="方向盘">
+      <button data-dir="up" class="du" aria-label="上">▲</button>
+      <button data-dir="left" class="dl" aria-label="左">◀</button>
+      <button data-dir="right" class="dr" aria-label="右">▶</button>
+      <button data-dir="down" class="dd" aria-label="下">▼</button>
+    </div>
+    <div id="abtns">
+      <button id="btnB" aria-label="B：取消 / 菜单">B</button>
+      <button id="btnA" aria-label="A：确认 / 对话">A</button>
+    </div>
+  </div>
+
+  <div id="dialog" hidden aria-live="polite">
+    <div id="dlgWho"></div>
+    <div id="dlgText"></div>
+    <div id="dlgNext">▼ 点按继续</div>
+  </div>
+
+  <div id="battleui" hidden>
+    <div id="battleLog" aria-live="polite"></div>
+    <div id="battleMenu">
+      <button data-act="attack">⚔ 攻击</button>
+      <button data-act="skill">📜 招式</button>
+      <button data-act="item">🎒 物品</button>
+      <button data-act="flee">💨 逃跑</button>
+    </div>
+    <div id="battleSub" hidden></div>
+  </div>
+
+  <div id="title" class="overlay">
+    <h1>天龙八部<span> · 像素江湖</span></h1>
+    <p class="sub">2.5D 像素 RPG · 三主角任选 · 回合制战斗</p>
+    <div class="col">
+      <button id="btnNew" class="primary">新的冒险</button>
+      <button id="btnContinue" hidden>继续游戏</button>
+      <button id="btnHelp">操作说明</button>
+    </div>
+    <p class="foot">素材全部程序化生成 · 存档保存在本机浏览器</p>
+  </div>
+
+  <div id="select" class="overlay" hidden>
+    <h2>选择主角</h2>
+    <div id="selectCards"></div>
+    <button id="btnSelBack" class="ghost">← 返回</button>
+  </div>
+
+  <div id="shop" class="overlay" hidden>
+    <div class="panel">
+      <h2>铺子</h2>
+      <div id="shopGold" class="gold"></div>
+      <div id="shopList"></div>
+      <button id="shopClose" class="primary">离开</button>
+    </div>
+  </div>
+
+  <div id="inn" class="overlay" hidden>
+    <div class="panel">
+      <h2>客栈</h2>
+      <p class="hint">店小二：客官歇脚——气血内力回满，顺手存个档。</p>
+      <button id="innRest" class="primary">🛏 休息（回满 + 存档）</button>
+      <button id="innClose" class="ghost">离开</button>
+    </div>
+  </div>
+
+  <div id="pause" class="overlay" hidden>
+    <div class="panel">
+      <h2>暂停</h2>
+      <div class="col">
+        <button id="btnResume" class="primary">继续</button>
+        <button id="btnHelp2">操作说明</button>
+        <button id="btnToTitle">回到标题（自动存档）</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="help" class="overlay" hidden>
+    <div class="panel">
+      <h2>操作说明</h2>
+      <div class="helpBody">
+        <p><b>键盘</b>：WASD / 方向键 移动 · Z / 回车 / 空格 确认·对话 · X / Esc 取消·菜单 · M 菜单 · 战斗中 1~4 快捷出招</p>
+        <p><b>触屏</b>：左下方向盘移动 · A 确认/对话 · B 取消/菜单 · 轻点画布 = A</p>
+        <p><b>玩法</b>：探索五章 → 遇敌回合制 → 升级学招 → 铺子置装 → 客栈歇脚 → 除掉关主 → 过牌坊进下一章。败北回本章起点复活，不掉级不扣钱。</p>
+        <p><b>存档</b>：进章 / 战斗 / 购物 / 客栈自动存；刷新后在标题页「继续游戏」。</p>
+      </div>
+      <button id="helpClose" class="primary">知道了</button>
+    </div>
+  </div>
+
+  <div id="levelup" class="overlay" hidden>
+    <div class="panel center">
+      <div class="big">⬆</div>
+      <h2 id="luTitle"></h2>
+      <p id="luSkills" class="hint"></p>
+      <button id="luOk" class="primary">好！</button>
+    </div>
+  </div>
+
+  <div id="ending" class="overlay" hidden>
+    <div class="panel">
+      <h2>结局</h2>
+      <div id="endBody"></div>
+      <p id="endStats" class="gold"></p>
+      <button id="endAgain" class="primary">再来一局</button>
+    </div>
+  </div>
+
+  <div id="toast" hidden></div>
+  <div id="floaters" aria-hidden="true"></div>
+
+  <div id="nocs" class="overlay" hidden>
+    <div class="panel">
+      <h2>⚠ 无法启动</h2>
+      <p class="hint">本页面需要 Canvas 2D 与 ES module：请在站点根目录 <code>node server.js</code> 起服务后走 HTTP 访问（<code>file://</code> 直开无效），并使用较新的浏览器。</p>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
