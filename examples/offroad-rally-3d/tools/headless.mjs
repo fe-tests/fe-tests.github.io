@@ -124,6 +124,12 @@ async function main() {
   }
   ok('菜单态：loading 已收起、菜单可见、失败面板隐藏（不挡点击）', menuOk);
 
+  // GL 缓冲必须等于视口 × pixelRatio：boot 漏 setSize 会停 300×150 被 CSS 拉伸 = 整幅糊化
+  const gl = await evalr('window.__rally().gl');
+  ok('GL 缓冲 = 视口 × pixelRatio（非默认 300×150 拉伸）',
+    gl && gl.w === Math.round(gl.cw * gl.ratio) && gl.h === Math.round(gl.ch * gl.ratio) && gl.cw > 400,
+    gl ? `${gl.w}×${gl.h} buf vs ${gl.cw}×${gl.ch} css @${gl.ratio}` : 'null');
+
   await evalr("window.__rallyStart('desert')");
   const phase1 = await waitForPhase('racing');
   ok('沙漠场景：倒计时后进入 racing', phase1 === 'racing', phase1 || 'timeout');

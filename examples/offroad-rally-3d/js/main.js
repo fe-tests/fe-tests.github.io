@@ -24,7 +24,8 @@ function persistBest() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(bes
 
 /* ---- 运行时状态 ---- */
 let renderer, scene, camera, pmrem, envTex = null;
-let qualityLevel = isTouch ? 'low' : 'mid';
+// 桌面默认档：高 DPI 屏直接给 high（dpr 2，避免 1.5 欠采样发糊）；触屏给 low
+let qualityLevel = isTouch ? 'low' : ((window.devicePixelRatio || 1) >= 2 ? 'high' : 'mid');
 let cur = null;          // { biome, track, kit, scene3, car, race }
 let paused = false;
 let hud, input, audio;
@@ -92,6 +93,7 @@ function boot() {
   pmrem = new THREE.PMREMGenerator(renderer);
 
   applyDpr();
+  onResize();   // boot 必须 setSize 一次：否则缓冲停在默认 300×150，被 CSS 拉伸全屏 = 整幅糊化
   hud.setQuality(qualityLevel);
   hud.showMenu(best);
   hud.loaded();   // 菜单态收起 loading（progress 会在进场景时重新展开）
@@ -343,5 +345,6 @@ window.__rally = () => ({
   frames,
   ctxLostAt,
   tex: cur ? { ground: cur.kit.ground.fallback, track: cur.kit.track.fallback, rock: cur.kit.rock ? cur.kit.rock.fallback : null } : null,
+  gl: renderer ? { w: renderer.domElement.width, h: renderer.domElement.height, cw: renderer.domElement.clientWidth, ch: renderer.domElement.clientHeight, ratio: renderer.getPixelRatio() } : null,
 });
 window.__rallyStart = (id) => startScene(id);
