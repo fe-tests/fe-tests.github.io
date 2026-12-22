@@ -227,7 +227,7 @@ async function startScene(id) {
   hud.progress(0.06, '生成赛道…');
   const track = createTrack(biome);
   hud.progress(0.12, '加载贴图…');
-  const aniso = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+  const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   const kit = await buildKit(THREE, biome, aniso, (p, m) => hud.progress(0.12 + p * 0.62, m));
   hud.progress(0.82, '装配场景…');
   const quality = QUALITY[qualityLevel];
@@ -342,5 +342,6 @@ window.__rally = () => ({
   drawCalls: renderer ? renderer.info.render.calls : 0,
   frames,
   ctxLostAt,
+  tex: cur ? { ground: cur.kit.ground.fallback, track: cur.kit.track.fallback, rock: cur.kit.rock ? cur.kit.rock.fallback : null } : null,
 });
 window.__rallyStart = (id) => startScene(id);

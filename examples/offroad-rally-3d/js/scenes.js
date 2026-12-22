@@ -32,9 +32,11 @@ function mergeGeos(THREE, geos) {
   return out;
 }
 
-/* 赛道带：沿样条的三角带（左/右缘各一行顶点），UV 米制 → 与地形同密度；
- * lat = 整条带沿法线的横向偏移（城市人行道用） */
-function ribbonGeo(THREE, track, halfW, yOff, lat = 0) {
+/* 赛道带：沿样条的三角带（左/右缘各一行顶点）；lat = 整条带沿法线的横向偏移（城市人行道用）；
+ * tileW = 贴图平铺周期（米）。采样 uv = uv_geom × repeat(R)，故几何 uv = 米 / (tileW × R)，
+ * 否则会被 repeat 再乘一次 R → 平铺周期缩成 0.4 m 的「编织垫」糊面。 */
+function ribbonGeo(THREE, track, halfW, yOff, lat = 0, tileW = 8) {
+  const K = tileW * (TERRAIN.size / TILE_M);   // tileW × R：几何 uv 的除数
   const pts = track.pts, M = pts.length, rows = M + 1;
   const pArr = new Float32Array(rows * 2 * 3), uvArr = new Float32Array(rows * 2 * 2), idx = [];
   let s = 0;
@@ -52,8 +54,8 @@ function ribbonGeo(THREE, track, halfW, yOff, lat = 0) {
       pArr[k * 3] = x;
       pArr[k * 3 + 1] = track.heightAt(x, z) + yOff;
       pArr[k * 3 + 2] = z;
-      uvArr[k * 2] = off / TILE_M + 0.5;
-      uvArr[k * 2 + 1] = s / TILE_M;
+      uvArr[k * 2] = off / K + 0.5;
+      uvArr[k * 2 + 1] = s / K;
     }
     if (i < rows - 1) {
       const a = i * 2, b = a + 1, c = a + 2, d = a + 3;

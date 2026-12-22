@@ -4,7 +4,7 @@
  * 口径：albedo → sRGBEncoding；法线（GL/Y+）/粗糙度 → Linear；粗糙度贴图作 roughnessMap 读 G 通道。
  * r128 口径：.encoding（r15x 才改名 .colorSpace）。 */
 
-const TEX_BASE = new URL('../../data/tex/', import.meta.url); // → examples/offroad-rally-3d/data/tex/
+const TEX_BASE = new URL('../data/tex/', import.meta.url); // js/ 上一级 = 页面根 → data/tex/（写两级会落到 examples/ 下 404）
 
 /* 包 → 各贴图分辨率（与 data/tex 实际文件一致；主角地表 2K albedo + 1K 法线/粗糙度） */
 const TEX_DEFS = {

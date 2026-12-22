@@ -44,6 +44,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let ws = null, nextId = 1;
 const pending = new Map();
 const errors = [];
+const warns = [];
 
 function onMsg(data) {
   const m = JSON.parse(data);
@@ -53,6 +54,8 @@ function onMsg(data) {
     p.res(m);
   } else if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') {
     errors.push(m.params.args.map((a) => a.value || a.description || '').join(' '));
+  } else if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'warning') {
+    warns.push(m.params.args.map((a) => a.value || a.description || '').join(' '));
   } else if (m.method === 'Runtime.exceptionThrown') {
     const d = m.params.exceptionDetails;
     errors.push((d && d.exception && d.exception.description) || 'exception');
@@ -142,6 +145,12 @@ async function main() {
 
   const failHidden = await evalr("document.querySelector('.orc-fail').classList.contains('hidden')");
   ok('失败面板隐藏（未丢上下文或已自动恢复）', failHidden === true);
+
+  // CC0 贴图必须真的在屏上：兜底路径会 console.warn，且 __rally().tex 记录 fallback 状态
+  const tex = await evalr('window.__rally().tex');
+  ok('CC0 贴图在屏（未落回程序化兜底）', tex && tex.ground === false && tex.track === false, JSON.stringify(tex));
+  const texWarn = warns.filter((w) => w.includes('贴图加载失败'));
+  ok('无贴图加载警告（路径正确）', texWarn.length === 0, texWarn.slice(0, 2).join(' | '));
 
   ok('console 零报错 / 未捕获异常', errors.length === 0, errors.slice(0, 3).join(' | '));
 }

@@ -200,6 +200,8 @@ const straight = (k) => ({
   ok('input.js 手柄支持（Gamepad API + 非安全上下文守卫 + 连接事件）',
     !!inSrc && inSrc.includes('getGamepads') && inSrc.includes('gamepadconnected') && inSrc.includes('if (!navigator.getGamepads) return null'));
   ok('hud 菜单含手柄操作提示', !!hudSrc && hudSrc.includes('手柄'));
+  const texSrc = readSafe('js/textures.js');
+  ok('textures.js TEX_BASE 为一级路径（js/ → 页面根 data/tex/）', !!texSrc && texSrc.includes("new URL('../data/tex/'"));
 }
 
 /* ============ 5) 素材预算 ============ */

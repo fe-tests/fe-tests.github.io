@@ -54,7 +54,7 @@ ES module + 贴图加载都需要 HTTP：`file://` 直开打不开（站内通�
 关键约定：
 
 - **同源高度场**：地形网格、赛道条带、车辆悬挂、物理坡度全部走 `track.heightAt`，改地形只改 `config` 一处。
-- **UV 统一**：所有贴图 `repeat = (R, R)`，`R = TERRAIN.size / 14`；几何 UV 一律「米 / 14」，地形与条带密度天然一致，单变换即可。
+- **UV 统一**：地形 PlaneGeometry uv 0..1 × `repeat R`（R = TERRAIN.size / 14）= 14 m 平铺；条带几何 uv = 米 / (tileW × R)（tileW 默认 8 m），采样后同为「米 / 周期」——条带若忘除 R 会被再乘一次，平铺缩成 0.4 m 糊面（devlog 踩坑 11）。
 - **r128 口径**：`outputEncoding = sRGBEncoding`（无 `.colorSpace`）；`roughnessMap` 读 G 通道、`material.roughness = 1` 由贴图调制；法线用 GL/Y+（`nor_gl`）。
 
 ## 依赖

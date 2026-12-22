@@ -26,6 +26,8 @@
 7. **PowerShell 逗号数组吃参数**：`--tags=threejs,3d,…` 未加引号被 PS 拆成数组，注册表 tags 里 `3d` 变成 `3`。→ 直接修 `registry.json`；后续带逗号的参数一律加引号。
 8. **返回按钮被菜单盖住**：`.orc-back` z-index 60 < 菜单 70，菜单态点不到「返回首页」。→ 提到 85（高于菜单/加载，低于失败面板 90）。
 9. **菜单态 loading 不收起（用户报「启动中挡死」）**：`loaded()` 只在 `startScene` 里调用，boot 显示菜单后 loading（z 80）压住菜单（z 70）吃点击。headless 的截图「正常」是假象——SwiftShader 启动丢上下文经 `failPanel` 顺手藏了 loading，真浏览器不丢就露馅。→ boot 里 `showMenu` 后补 `hud.loaded()`；headless 加「菜单态 loading 已收起」断言。教训：**覆盖层显隐要以用户路径为准逐态过一遍，别让无头环境的副作用掩盖主路径**。
+10. **贴图全糊（用户报「贴图素材这么模糊」）**：`textures.js` 的 `TEX_BASE` 写成 `new URL('../../data/tex/', import.meta.url)`——从 `js/` 上跳两级落到 `examples/data/tex/`（404），6 个 CC0 包全部静默落回 256px 程序化兜底，2K 实拍从没过屏；截图里的「沙纹/编织路面/平滑草地」全是 Canvas 噪声块。headless 只数 console `error`，兜底走 `warn`，**第二次**被无头口径掩盖。→ 路径改一级 `../data/tex/`；`__rally().tex` 暴露兜底状态 + headless 断言「未兜底 + 零加载警告」；顺带各向异性 4→8。教训同 9：**校验链要钉「用户看到的像素」，不只钉「没报错」**。
+11. **条带路面「编织垫」糊（同轮第二因）**：`ribbonGeo` 几何 uv 写了「米/14」，但贴图 `repeat = R` 会再乘一次 → 采样平铺周期 = 14/R ≈ **0.4 m**，路面/人行道/城市沥青全成细密编织纹。→ 几何 uv 改除 `tileW × R`（条带周期 8 m）；README「UV 统一」与 scenes 头注释同步改写。教训：**repeat 与几何 uv 是乘法关系，改密度先算采样周期 = 1/repeat × uv 周期**。
 
 ## 性能与兼容性记录
 
