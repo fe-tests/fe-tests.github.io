@@ -1,0 +1,124 @@
+/* 3D 四驱越野拉力（offroad-rally-3d）· css/main.css —— 游戏覆盖层样式
+ * 深色半透明面板 + .orc- 前缀；触控目标 ≥ 44px；safe-area；prefers-reduced-motion 关动效。 */
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; overflow: hidden; overscroll-behavior: none;
+  font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #0d1117; color: #e7eaf0;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+#gl { position: fixed; inset: 0; display: block; width: 100%; height: 100%; }
+.hidden { display: none !important; }
+
+/* ---- 返回门户 ---- */
+.orc-back {
+  position: fixed; top: calc(10px + env(safe-area-inset-top)); left: calc(10px + env(safe-area-inset-left)); z-index: 85;
+  display: inline-flex; align-items: center; height: 34px; padding: 0 14px;
+  color: #dfe6ef; text-decoration: none; font-size: 13px;
+  background: rgba(13, 17, 23, .55); border: 1px solid rgba(223, 230, 239, .25); border-radius: 999px;
+  backdrop-filter: blur(6px);
+}
+.orc-back:hover { background: rgba(13, 17, 23, .8); }
+
+/* ---- loading ---- */
+.orc-loading {
+  position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(120% 90% at 50% 30%, #22303f 0%, #0d1117 70%);
+  transition: opacity .5s ease;
+}
+.orc-loading.gone { opacity: 0; pointer-events: none; }
+.orc-loading-card { text-align: center; width: min(440px, 82vw); }
+.orc-loading-card h1 { font-size: 24px; margin: 0 0 20px; letter-spacing: .12em; }
+.orc-bar { height: 5px; background: rgba(231, 234, 240, .16); border-radius: 999px; overflow: hidden; }
+.orc-bar-fill { height: 100%; width: 0; background: linear-gradient(90deg, #e8b34a, #f4d9a6); transition: width .3s ease; }
+.orc-load-msg { font-size: 12px; color: #8f9aa8; margin-top: 12px; min-height: 1.4em; }
+
+/* ---- 失败面板 ---- */
+.orc-fail { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; background: rgba(13, 17, 23, .92); }
+.orc-fail-card { width: min(520px, 88vw); padding: 26px 28px; background: #161b22; border: 1px solid #2a2f3a; border-radius: 16px; }
+.orc-fail-card h2 { margin: 0 0 12px; font-size: 18px; color: #f0b8a8; }
+.orc-fail-card p { margin: 6px 0; font-size: 13px; line-height: 1.7; color: #b6c0cc; word-break: break-all; }
+.orc-btn {
+  margin-top: 16px; min-height: 44px; padding: 0 22px; font-size: 14px; cursor: pointer;
+  color: #10141a; background: linear-gradient(180deg, #f4d9a6, #e8b34a); border: none; border-radius: 12px; font-weight: 600;
+}
+.orc-btn.ghost { color: #dfe6ef; background: rgba(223, 230, 239, .1); border: 1px solid rgba(223, 230, 239, .3); margin-left: 10px; }
+
+/* ---- 菜单 ---- */
+.orc-menu { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; background: radial-gradient(120% 90% at 50% 20%, #1c2733 0%, #0d1117 75%); overflow-y: auto; }
+.orc-menu-card { width: min(680px, 92vw); text-align: center; padding: 28px 20px calc(24px + env(safe-area-inset-bottom)); }
+.orc-menu-card h1 { font-size: 26px; margin: 0 0 8px; letter-spacing: .1em; }
+.orc-sub { font-size: 13px; color: #98a2b3; margin: 0 0 22px; }
+.orc-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 640px) { .orc-cards { grid-template-columns: 1fr; } }
+.orc-card {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 10px 14px; cursor: pointer;
+  background: rgba(223, 230, 239, .06); border: 1px solid rgba(223, 230, 239, .18); border-radius: 16px;
+  color: #e7eaf0; min-height: 44px; transition: transform .12s ease, background .12s ease;
+}
+.orc-card:hover { background: rgba(223, 230, 239, .12); transform: translateY(-2px); }
+.orc-card-emoji { font-size: 34px; line-height: 1; }
+.orc-card-name { font-size: 16px; font-weight: 600; }
+.orc-card-best { font-size: 11px; color: #98a2b3; font-variant-numeric: tabular-nums; }
+.orc-keys { font-size: 12px; color: #8f9aa8; line-height: 1.9; margin: 18px 0 10px; }
+.orc-qrow { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 12px; color: #98a2b3; }
+.orc-qseg { display: inline-flex; border: 1px solid rgba(223, 230, 239, .25); border-radius: 10px; overflow: hidden; }
+.orc-q { min-width: 44px; min-height: 34px; background: none; border: none; color: #b6c0cc; font-size: 12px; cursor: pointer; }
+.orc-q.on { background: rgba(232, 179, 74, .85); color: #10141a; font-weight: 600; }
+
+/* ---- 倒计时 ---- */
+.orc-count {
+  position: fixed; inset: 0; z-index: 65; display: flex; align-items: center; justify-content: center;
+  font-size: clamp(90px, 22vw, 190px); font-weight: 800; color: #f4d9a6; text-shadow: 0 6px 40px rgba(0, 0, 0, .6);
+  pointer-events: none;
+}
+.orc-count.pop { animation: orc-pop .5s ease; }
+@keyframes orc-pop { 0% { transform: scale(1.6); opacity: 0; } 30% { transform: scale(1); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+
+/* ---- 比赛 HUD ---- */
+.orc-hud { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
+.orc-panel {
+  position: fixed; padding: 8px 14px; background: rgba(13, 17, 23, .55); border: 1px solid rgba(223, 230, 239, .16);
+  border-radius: 12px; backdrop-filter: blur(6px); display: flex; gap: 14px; align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.orc-tl { top: calc(10px + env(safe-area-inset-top)); left: calc(112px + env(safe-area-inset-left)); font-size: 13px; color: #dfe6ef; }
+.orc-tr { top: calc(10px + env(safe-area-inset-top)); right: calc(10px + env(safe-area-inset-right)); flex-direction: column; align-items: flex-end; gap: 4px; pointer-events: auto; }
+.orc-speed { display: flex; align-items: baseline; gap: 6px; }
+.orc-speed b { font-size: 34px; font-weight: 800; line-height: 1; }
+.orc-speed i { font-style: normal; font-size: 11px; color: #98a2b3; }
+.orc-times { display: flex; gap: 12px; font-size: 11px; color: #98a2b3; }
+.orc-times b { color: #dfe6ef; font-weight: 600; }
+.orc-qbtn { min-height: 34px; padding: 0 12px; font-size: 11px; color: #b6c0cc; background: rgba(223, 230, 239, .1); border: 1px solid rgba(223, 230, 239, .22); border-radius: 8px; cursor: pointer; }
+
+/* ---- 暂停 / 完赛 ---- */
+.orc-overlay { position: fixed; inset: 0; z-index: 75; display: flex; align-items: center; justify-content: center; background: rgba(13, 17, 23, .66); backdrop-filter: blur(4px); }
+.orc-overlay-card { width: min(420px, 90vw); padding: 26px 28px; text-align: center; background: #161b22; border: 1px solid #2a2f3a; border-radius: 16px; }
+.orc-overlay-card h2 { margin: 0 0 16px; font-size: 20px; }
+.orc-fin-rows { text-align: left; margin: 0 auto 8px; max-width: 300px; }
+.orc-fin-row { display: flex; justify-content: space-between; padding: 7px 2px; font-size: 14px; color: #b6c0cc; border-bottom: 1px solid rgba(223, 230, 239, .1); }
+.orc-fin-row b { color: #e7eaf0; font-variant-numeric: tabular-nums; }
+.orc-new { font-style: normal; color: #e8b34a; font-size: 12px; margin-left: 6px; }
+
+/* ---- 触控：摇杆 +  pedals ---- */
+.orc-joy { position: fixed; z-index: 50; width: 128px; height: 128px; margin: -64px 0 0 -64px; border-radius: 50%; background: rgba(223, 230, 239, .08); border: 1px solid rgba(223, 230, 239, .22); display: none; pointer-events: none; }
+.orc-joy-knob { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: 0; border-radius: 50%; background: rgba(223, 230, 239, .3); transform: translate(-50%, -50%); }
+.orc-pedals { position: fixed; z-index: 50; right: calc(14px + env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); display: none; flex-direction: column; gap: 12px; }
+.orc-pedal {
+  width: 76px; height: 76px; border-radius: 50%; font-size: 20px; font-weight: 700; cursor: pointer;
+  color: #dfe6ef; background: rgba(13, 17, 23, .5); border: 1px solid rgba(223, 230, 239, .3);
+}
+.orc-pedal.on { background: rgba(232, 179, 74, .8); color: #10141a; }
+.orc-brake.on { background: rgba(216, 67, 21, .8); color: #fff; }
+
+@media (max-width: 640px) {
+  .orc-tl { left: calc(100px + env(safe-area-inset-left)); font-size: 12px; gap: 10px; }
+  .orc-speed b { font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orc-count.pop { animation: none; }
+  .orc-card:hover { transform: none; }
+  .orc-bar-fill { transition: none; }
+}

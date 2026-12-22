@@ -268,7 +268,7 @@ node tools/build-fs-manifest.js --root=子目录 --out=自定义路径
 
 | 库 | 版本 | 本地路径 | 使用页面 |
 | --- | --- | --- | --- |
-| Three.js | r128 | `assets/vendor/three/r128/three.min.js`（sha256 `9274bbce…1ce2`） | `3d-shoot-game`、`solar-system-3d`、`mahjong-3d`、`rubik-3d` |
+| Three.js | r128 | `assets/vendor/three/r128/three.min.js`（sha256 `9274bbce…1ce2`） | `3d-shoot-game`、`solar-system-3d`、`mahjong-3d`、`rubik-3d`、`offroad-rally-3d` |
 
 ## 本地 / 局域网启动（Node，零依赖）
 
