@@ -94,6 +94,7 @@ function boot() {
   applyDpr();
   hud.setQuality(qualityLevel);
   hud.showMenu(best);
+  hud.loaded();   // 菜单态收起 loading（progress 会在进场景时重新展开）
 
   window.addEventListener('resize', onResize);
   document.addEventListener('visibilitychange', () => {

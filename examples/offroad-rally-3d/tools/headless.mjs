@@ -112,6 +112,15 @@ async function main() {
   const f2 = await evalr('window.__rally().frames');
   ok('渲染帧持续推进', f2 > f1 + 3, `${f1} → ${f2}`);
 
+  // 菜单态稳态：loading 收起 + 菜单可见 + 失败面板隐藏（否则覆盖层吃掉全部点击）
+  // 轮询而非单点：swiftshader 丢上下文窗口期菜单会短暂被失败面板收起
+  let menuOk = false;
+  for (let i = 0; i < 30 && !menuOk; i++) {
+    menuOk = await evalr("(function(){var m=document.querySelector('.orc-menu'),l=document.querySelector('.orc-loading'),f=document.querySelector('.orc-fail');return !m.classList.contains('hidden')&&(l.classList.contains('gone')||l.classList.contains('hidden'))&&f.classList.contains('hidden');})()");
+    if (!menuOk) await sleep(300);
+  }
+  ok('菜单态：loading 已收起、菜单可见、失败面板隐藏（不挡点击）', menuOk);
+
   await evalr("window.__rallyStart('desert')");
   const phase1 = await waitForPhase('racing');
   ok('沙漠场景：倒计时后进入 racing', phase1 === 'racing', phase1 || 'timeout');

@@ -24,6 +24,7 @@
 6. **本机 `chrome --version` 会拉起浏览器**：探针脚本里 `execSync(chrome --version)` 直接挂死 120 s。→ 探针删掉版本行；教训：无头脚本里别信「version 即时返回」。
 7. **PowerShell 逗号数组吃参数**：`--tags=threejs,3d,…` 未加引号被 PS 拆成数组，注册表 tags 里 `3d` 变成 `3`。→ 直接修 `registry.json`；后续带逗号的参数一律加引号。
 8. **返回按钮被菜单盖住**：`.orc-back` z-index 60 < 菜单 70，菜单态点不到「返回首页」。→ 提到 85（高于菜单/加载，低于失败面板 90）。
+9. **菜单态 loading 不收起（用户报「启动中挡死」）**：`loaded()` 只在 `startScene` 里调用，boot 显示菜单后 loading（z 80）压住菜单（z 70）吃点击。headless 的截图「正常」是假象——SwiftShader 启动丢上下文经 `failPanel` 顺手藏了 loading，真浏览器不丢就露馅。→ boot 里 `showMenu` 后补 `hud.loaded()`；headless 加「菜单态 loading 已收起」断言。教训：**覆盖层显隐要以用户路径为准逐态过一遍，别让无头环境的副作用掩盖主路径**。
 
 ## 性能与兼容性记录
 
