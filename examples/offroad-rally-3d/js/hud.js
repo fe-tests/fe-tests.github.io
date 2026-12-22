@@ -46,7 +46,7 @@ export function createHUD(handlers) {
     + '<h1>🚙 3D 四驱越野拉力</h1>'
     + '<p class="orc-sub">沙漠戈壁 · 森林草地 · 城市公路 —— 检查点计时赛，每场 2 圈</p>'
     + '<div class="orc-cards-slot"></div>'
-    + '<p class="orc-keys">键盘：W/↑ 油门 · S/↓ 刹车 · A/D 转向 · Space 手刹漂移 · R 复位 · P 暂停<br>触屏：左半屏摇杆转向，右下 油/刹 按钮</p>'
+    + '<p class="orc-keys">键盘：W/↑ 油门 · S/↓ 刹车 · A/D 转向 · Space 手刹漂移 · R 复位 · P 暂停<br>触屏：左半屏摇杆转向，右下 油/刹 按钮<br>手柄：左摇杆/十字键转向 · RT 油门 · LT 刹车/倒车 · RB 手刹 · X 复位 · Start 暂停</p>'
     + '<div class="orc-qrow"><span>画质</span><span class="orc-qseg" id="orc-qseg-menu"></span></div>'
     + '</div>';
   const slot = H.menu.querySelector('.orc-cards-slot');

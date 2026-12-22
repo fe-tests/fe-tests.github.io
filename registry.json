@@ -441,7 +441,7 @@
       "url": "examples/offroad-rally-3d/index.html",
       "category": "game",
       "emoji": "🚙",
-      "tags": ["threejs", "3d", "racing", "越野", "赛车", "移动端", "触控"],
+      "tags": ["threejs", "3d", "racing", "越野", "赛车", "移动端", "触控", "手柄"],
       "status": "experimental",
       "pinned": false,
       "thumbnail": null,

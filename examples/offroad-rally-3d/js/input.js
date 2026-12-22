@@ -90,14 +90,56 @@ export function bindInput(onGesture, onPause) {
   window.addEventListener('pointerup', joyEnd);
   window.addEventListener('pointercancel', joyEnd);
 
-  /* ---- 每帧合成意图 ---- */
+  /* ---- 手柄（Gamepad API） ----
+   * 标准映射：左摇杆/十字键转向 · RT 油门 · LT 刹车（低速=倒车）· RB 手刹 · X 复位 · Start 暂停。
+   * 非安全上下文（局域网 http）下 navigator.getGamepads 为 undefined → 静默跳过。 */
+  const AZ = 0.18;   // 摇杆死区
+  const dz = (v) => (Math.abs(v) > AZ ? v : 0);
+  const padPrev = { start: false, x: false };
+  function pollPad() {
+    if (!navigator.getGamepads) return null;
+    const pads = navigator.getGamepads();
+    let p = null;
+    for (const q of pads) if (q && q.connected) { p = q; break; }
+    if (!p) return null;
+    const dpad = (p.buttons[14] && p.buttons[14].pressed ? -1 : 0) + (p.buttons[15] && p.buttons[15].pressed ? 1 : 0);
+    const ly = dz(p.axes[1] || 0);
+    const out = {
+      steer: Math.max(-1, Math.min(1, dz(p.axes[0] || 0) + dpad)),
+      throttle: Math.max(p.buttons[7] ? p.buttons[7].value : 0, ly < 0 ? -ly : 0),
+      brake: Math.max(p.buttons[6] ? p.buttons[6].value : 0, ly > 0 ? ly : 0),
+      hand: !!(p.buttons[5] && p.buttons[5].pressed),
+    };
+    if (out.steer || out.throttle || out.brake || out.hand) gesture();
+    const start = !!(p.buttons[9] && p.buttons[9].pressed);   // 沿：边沿触发暂停
+    const xb = !!(p.buttons[2] && p.buttons[2].pressed);
+    if (start && !padPrev.start) onPause && onPause();
+    if (xb && !padPrev.x) resetReq = true;
+    padPrev.start = start;
+    padPrev.x = xb;
+    return out;
+  }
+  window.addEventListener('gamepadconnected', gesture);
+
+  /* ---- 每帧合成意图（键鼠 / 触控 / 手柄取并集，手柄摇杆优先覆盖转向） ---- */
   function sample() {
     const kbSteer = (keys.left ? -1 : 0) + (keys.right ? 1 : 0);
     const ts = intent.steerTouch || 0;
-    intent.steer = Math.max(-1, Math.min(1, kbSteer !== 0 ? kbSteer : ts));
-    intent.throttle = keys.up || pedal.gas.size > 0 ? 1 : 0;
-    intent.brake = keys.down || pedal.brake.size > 0 ? 1 : 0;
-    intent.hand = !!keys.hand;
+    let steer = kbSteer !== 0 ? kbSteer : ts;
+    let throttle = keys.up || pedal.gas.size > 0 ? 1 : 0;
+    let brake = keys.down || pedal.brake.size > 0 ? 1 : 0;
+    let hand = !!keys.hand;
+    const pad = pollPad();
+    if (pad) {
+      if (pad.steer) steer = pad.steer;
+      throttle = Math.max(throttle, pad.throttle);
+      brake = Math.max(brake, pad.brake);
+      hand = hand || pad.hand;
+    }
+    intent.steer = Math.max(-1, Math.min(1, steer));
+    intent.throttle = throttle;
+    intent.brake = brake;
+    intent.hand = hand;
     return intent;
   }
 

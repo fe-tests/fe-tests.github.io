@@ -196,6 +196,10 @@ const straight = (k) => ({
     !!mainSrc && mainSrc.includes('sRGBEncoding') && mainSrc.includes('PMREMGenerator') && mainSrc.includes("typeof THREE === 'undefined'"));
   const hudSrc = readSafe('js/hud.js');
   ok('返回门户 href="/" 在入口页（相对形式，兼容子路径部署）', idx.includes('href="/"') && !!hudSrc);
+  const inSrc = readSafe('js/input.js');
+  ok('input.js 手柄支持（Gamepad API + 非安全上下文守卫 + 连接事件）',
+    !!inSrc && inSrc.includes('getGamepads') && inSrc.includes('gamepadconnected') && inSrc.includes('if (!navigator.getGamepads) return null'));
+  ok('hud 菜单含手柄操作提示', !!hudSrc && hudSrc.includes('手柄'));
 }
 
 /* ============ 5) 素材预算 ============ */
