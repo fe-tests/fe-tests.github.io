@@ -685,6 +685,26 @@
       "thumbnail": null,
       "createdAt": "2026-12-27 19:57:00",
       "updatedAt": "2026-12-27 19:57:00"
+    },
+    {
+      "title": "咏柳 · 春风似剪刀",
+      "description": "Three.js 3D 古风动画：Blender 程序化垂柳与风场顶点摆动、春水涟漪、飞燕落花；竖排诗句逐字水墨书写、朱印盖章，合成古筝 BGM 与在线 TTS 逐句朗读、朱色逐字跟读。",
+      "url": "examples/yongliu/index.html",
+      "category": "experiment",
+      "emoji": "🌿",
+      "tags": [
+        "threejs",
+        "3d",
+        "古诗",
+        "动画",
+        "音频",
+        "tts"
+      ],
+      "status": "stable",
+      "pinned": false,
+      "thumbnail": null,
+      "createdAt": "2026-12-27 23:20:00",
+      "updatedAt": "2026-12-27 23:20:00"
     }
   ]
 }

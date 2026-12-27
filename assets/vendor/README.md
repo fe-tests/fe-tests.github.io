@@ -19,9 +19,10 @@ assets/vendor/
 | 库 | 版本 | 本地路径 | 大小 | SHA-256 | 许可证 | 下载来源（下载日期） | 使用页面 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Three.js | r128 | `three/r128/three.min.js` | 603,445 B | `9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2` | MIT | `https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js`（2026-10-31，与 `https://unpkg.com/three@0.128.0/build/three.min.js` 逐字节一致） | `3d-shoot-game`、`solar-system-3d`、`mahjong-3d`、`rubik-3d`、`forbidden-city`、`pelican-bike-3d`、`offroad-rally-3d` |
-| Three.js | r160 | `three/r160/three.module.js` | 1,272,972 B | `76dea8151bc9352aef3528b4262e249b2604f7c0e759dd8f7c00a8d92becb` | MIT | `https://unpkg.com/three@0.160.0/build/three.module.js`（2026-12-27，与 jsdelivr 镜像逐字节一致） | `skyflight` |
-| Three.js | r160 | `three/r160/GLTFLoader.js` | 108,534 B | `71874a6b5f24f48dfcbee3b559b0a3a378a298db2b602532cf9149ca07910059` | MIT | `https://unpkg.com/three@0.160.0/examples/jsm/loaders/GLTFLoader.js`（2026-12-27，单一来源；本地仅改写 import 行为同目录相对路径） | `skyflight` |
-| Three.js | r160 | `three/r160/BufferGeometryUtils.js` | 31,923 B | `9b4d078879e591138a7c68a26f37ec85b21b76cf2eae4a618185188fce169e71` | MIT | `https://unpkg.com/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js`（2026-12-27，与 jsdelivr 镜像逐字节一致；本地仅改写 import 行为同目录相对路径） | `skyflight` |
+| Three.js | r160 | `three/r160/three.module.js` | 1,272,972 B | `76dea8151bc9352aef3528b4262e249b2604f7c0e759dd8f7c00a8d92becb` | MIT | `https://unpkg.com/three@0.160.0/build/three.module.js`（2026-12-27，与 jsdelivr 镜像逐字节一致） | `skyflight`、`yongliu` |
+| Three.js | r160 | `three/r160/GLTFLoader.js` | 108,534 B | `71874a6b5f24f48dfcbee3b559b0a3a378a298db2b602532cf9149ca07910059` | MIT | `https://unpkg.com/three@0.160.0/examples/jsm/loaders/GLTFLoader.js`（2026-12-27，单一来源；本地仅改写 import 行为同目录相对路径） | `skyflight`、`yongliu` |
+| Three.js | r160 | `three/r160/BufferGeometryUtils.js` | 31,923 B | `9b4d078879e591138a7c68a26f37ec85b21b76cf2eae4a618185188fce169e71` | MIT | `https://unpkg.com/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js`（2026-12-27，与 jsdelivr 镜像逐字节一致；本地仅改写 import 行为同目录相对路径） | `skyflight`、`yongliu` |
+| Three.js | r160 | `three/r160/OrbitControls.js` | 29,880 B | `6b2f7df940a94e9aefe48466d8722c882e1430072c1dd680e978e0d70527ff00` | MIT | `https://unpkg.com/three@0.160.0/examples/jsm/controls/OrbitControls.js`（2026-12-27，单一来源；本地仅改写 import 行为同目录相对路径） | `yongliu` |
 
 > 校验记录：`three.min.js` 内含 `const e="128"`（`THREE.REVISION === "128"`），与登记版本一致。
 > r160 校验记录：`three.module.js` 内含 `const REVISION = '160'`；`GLTFLoader.js` / `BufferGeometryUtils.js` 本地版与上游 r160 仅 import 行不同（`'three'` → `'./three.module.js'`，`'../utils/BufferGeometryUtils.js'` → `'./BufferGeometryUtils.js'`），逐行 diff 核实；GLTFLoader 上游 jsdelivr 三次拉取失败，原件为单一来源。
