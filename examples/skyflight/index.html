@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyflight · 四季自由飞行</title>
+<link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+<a class="site-back" href="/">← 返回门户</a>
+<canvas id="c"></canvas>
+
+<div id="hud">
+  <div id="stats" class="panel"><b id="speed">0</b> m/s ｜ 离地 <b id="alt">0</b> m</div>
+  <div id="compass" class="panel"><div id="compassStrip"></div><div id="compassNeedle"></div></div>
+  <div id="right" class="panel">
+    <div id="seasonName">春</div>
+    <div id="rings">光环 0/12</div>
+    <div id="timer">00:00.0</div>
+  </div>
+  <div id="help" class="panel">
+    <kbd>W</kbd><kbd>S</kbd> 前进/后退 <kbd>A</kbd><kbd>D</kbd> 平移 <kbd>Space</kbd> 上升 <kbd>C</kbd> 下降 <kbd>Shift</kbd> 加速<br>
+    鼠标 转向 ｜ <kbd>1</kbd>~<kbd>4</kbd> 春夏秋冬 <kbd>T</kbd> 自动换季 <kbd>H</kbd> 隐藏帮助 ｜ 穿过金色光环计圈<br>
+    手柄：左摇杆移动 · 右摇杆环顾 · 十字键升降 · RT 加速 · LB/RB 切季 · Start 暂停
+  </div>
+</div>
+
+<div id="overlay" class="overlay">
+  <div class="card panel">
+    <h1>Skyflight <span>· 四季自由飞行</span></h1>
+    <div class="sub">6 km 山川世界 — 雪山大河 · 城市乡镇 · 春夏秋冬</div>
+    <div class="ctrls">
+      <div><kbd>W</kbd><kbd>S</kbd><kbd>A</kbd><kbd>D</kbd> 飞行移动，<kbd>Space</kbd>/<kbd>C</kbd> 升降，<kbd>Shift</kbd> 加速</div>
+      <div><kbd>鼠标</kbd> 转向（点击画面锁定指针）</div>
+      <div><kbd>1</kbd>~<kbd>4</kbd> 切换四季，<kbd>T</kbd> 自动轮换</div>
+      <div>沿航线穿过 12 个金色光环，记录你的用时</div>
+      <div><kbd>手柄</kbd> 左摇杆移动 · 右摇杆环顾 · 十字键升降 · RT 加速 · LB/RB 切季 · A 开始/继续 · Start 暂停</div>
+      <div><kbd>触屏</kbd> 左侧摇杆移动 · 拖动画面环顾 · 右下按钮升降/加速/暂停/切季</div>
+    </div>
+    <div><button id="startBtn" class="btn">开 始 飞 行</button></div>
+    <div id="overlayBest"></div>
+    <div id="overlayStats"></div>
+  </div>
+</div>
+
+<div id="pause" class="overlay" hidden>
+  <div class="card panel">
+    <h1>已暂停</h1>
+    <div class="sub">点击画面任意处继续飞行</div>
+  </div>
+</div>
+
+<div id="done" class="overlay" hidden>
+  <div class="card panel">
+    <h1>🏁 全部光环收集完成</h1>
+    <div class="time" id="doneTime">00:00.0</div>
+    <div class="best" id="doneBest"></div>
+    <button id="againBtn" class="btn">再 飞 一 次</button>
+  </div>
+</div>
+
+<div id="loading"><div id="loadingText">正在生成世界…</div></div>
+
+<div id="mobile-controls" role="group" aria-label="移动端飞行控制">
+  <div id="joystick" role="group" aria-label="虚拟移动摇杆"><div id="joystick-knob"></div></div>
+  <div id="mobile-actions">
+    <button id="btn-season" aria-label="切换季节">季</button>
+    <button id="btn-up" class="hold" aria-label="上升">上升</button>
+    <button id="btn-down" class="hold" aria-label="下降">下降</button>
+    <button id="btn-run" aria-label="加速">加速</button>
+    <button id="mobile-exit" aria-label="暂停">暂停</button>
+  </div>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "../../assets/vendor/three/r160/three.module.js",
+  "three/examples/jsm/loaders/GLTFLoader.js": "../../assets/vendor/three/r160/GLTFLoader.js"
+} }
+</script>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

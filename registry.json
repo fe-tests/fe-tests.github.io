@@ -13,10 +13,22 @@
     "perPage": 24
   },
   "categories": [
-    { "id": "model", "name": "模型演示" },
-    { "id": "tool", "name": "工具" },
-    { "id": "experiment", "name": "实验场" },
-    { "id": "game", "name": "游戏" }
+    {
+      "id": "model",
+      "name": "模型演示"
+    },
+    {
+      "id": "tool",
+      "name": "工具"
+    },
+    {
+      "id": "experiment",
+      "name": "实验场"
+    },
+    {
+      "id": "game",
+      "name": "游戏"
+    }
   ],
   "pages": [
     {
@@ -25,7 +37,11 @@
       "url": "examples/hello-llm/index.html",
       "category": "model",
       "emoji": "🐣",
-      "tags": ["llm", "demo", "tiny"],
+      "tags": [
+        "llm",
+        "demo",
+        "tiny"
+      ],
       "status": "stable",
       "pinned": false,
       "thumbnail": null,
@@ -38,7 +54,10 @@
       "url": "examples/embedding-viz/index.html",
       "category": "model",
       "emoji": "🧭",
-      "tags": ["embedding", "viz"],
+      "tags": [
+        "embedding",
+        "viz"
+      ],
       "status": "experimental",
       "pinned": false,
       "thumbnail": null,
@@ -51,7 +70,10 @@
       "url": "examples/token-counter/index.html",
       "category": "tool",
       "emoji": "📐",
-      "tags": ["token", "tool"],
+      "tags": [
+        "token",
+        "tool"
+      ],
       "status": "stable",
       "pinned": false,
       "thumbnail": null,
@@ -64,7 +86,11 @@
       "url": "examples/pelican-bike/index.html",
       "category": "experiment",
       "emoji": "🐦",
-      "tags": ["canvas", "game", "demo"],
+      "tags": [
+        "canvas",
+        "game",
+        "demo"
+      ],
       "status": "stable",
       "pinned": false,
       "thumbnail": null,
@@ -77,7 +103,11 @@
       "url": "examples/liankan/index.html",
       "category": "tool",
       "emoji": "🔗",
-      "tags": ["game", "emoji", "match"],
+      "tags": [
+        "game",
+        "emoji",
+        "match"
+      ],
       "status": "stable",
       "pinned": false,
       "thumbnail": null,
@@ -90,7 +120,10 @@
       "url": "examples/emoji-match/index.html",
       "category": "experiment",
       "emoji": "🍬",
-      "tags": ["game", "match"],
+      "tags": [
+        "game",
+        "match"
+      ],
       "status": "stable",
       "pinned": false,
       "thumbnail": null,
@@ -103,7 +136,12 @@
       "url": "examples/racing-game/index.html",
       "category": "game",
       "emoji": "🏎️",
-      "tags": ["game", "canvas", "racing", "mobile"],
+      "tags": [
+        "game",
+        "canvas",
+        "racing",
+        "mobile"
+      ],
       "status": "stable",
       "pinned": false,
       "thumbnail": null,
@@ -116,7 +154,12 @@
       "url": "examples/2048/index.html",
       "category": "game",
       "emoji": "🔢",
-      "tags": ["game", "canvas", "puzzle", "2048"],
+      "tags": [
+        "game",
+        "canvas",
+        "puzzle",
+        "2048"
+      ],
       "status": "stable",
       "pinned": false,
       "thumbnail": null,
@@ -129,7 +172,12 @@
       "url": "examples/sudoku/index.html",
       "category": "game",
       "emoji": "🧩",
-      "tags": ["game", "puzzle", "sudoku", "logic"],
+      "tags": [
+        "game",
+        "puzzle",
+        "sudoku",
+        "logic"
+      ],
       "status": "stable",
       "pinned": false,
       "thumbnail": null,
@@ -142,7 +190,13 @@
       "url": "examples/archery/index.html",
       "category": "game",
       "emoji": "🎯",
-      "tags": ["game", "canvas", "archery", "移动靶", "连击"],
+      "tags": [
+        "game",
+        "canvas",
+        "archery",
+        "移动靶",
+        "连击"
+      ],
       "status": "stable",
       "pinned": false,
       "thumbnail": null,
@@ -155,7 +209,12 @@
       "url": "examples/tetris/index.html",
       "category": "game",
       "emoji": "🧱",
-      "tags": ["game", "tetris", "blocks", "消除"],
+      "tags": [
+        "game",
+        "tetris",
+        "blocks",
+        "消除"
+      ],
       "status": "stable",
       "pinned": false,
       "thumbnail": null,
@@ -168,7 +227,13 @@
       "url": "examples/space-warship/index.html",
       "category": "game",
       "emoji": "🚀",
-      "tags": ["game", "canvas", "shootemup", "太空", "首领"],
+      "tags": [
+        "game",
+        "canvas",
+        "shootemup",
+        "太空",
+        "首领"
+      ],
       "status": "stable",
       "pinned": false,
       "thumbnail": null,
@@ -181,7 +246,13 @@
       "url": "examples/daoshui/index.html",
       "category": "game",
       "emoji": "💧",
-      "tags": ["game", "canvas", "puzzle", "倒水", "排序"],
+      "tags": [
+        "game",
+        "canvas",
+        "puzzle",
+        "倒水",
+        "排序"
+      ],
       "status": "stable",
       "pinned": false,
       "thumbnail": null,
@@ -194,7 +265,13 @@
       "url": "examples/strike-pong/index.html",
       "category": "game",
       "emoji": "🏒",
-      "tags": ["game", "canvas", "弹球", "对战", "触控"],
+      "tags": [
+        "game",
+        "canvas",
+        "弹球",
+        "对战",
+        "触控"
+      ],
       "status": "stable",
       "pinned": false,
       "thumbnail": null,
@@ -207,7 +284,13 @@
       "url": "examples/music-editor/index.html",
       "category": "experiment",
       "emoji": "🎹",
-      "tags": ["audio", "music", "webaudio", "录制", "回放"],
+      "tags": [
+        "audio",
+        "music",
+        "webaudio",
+        "录制",
+        "回放"
+      ],
       "status": "stable",
       "pinned": false,
       "thumbnail": null,
@@ -220,7 +303,12 @@
       "url": "examples/minesweeper/index.html",
       "category": "game",
       "emoji": "💣",
-      "tags": ["game", "扫雷", "minesweeper", "logic"],
+      "tags": [
+        "game",
+        "扫雷",
+        "minesweeper",
+        "logic"
+      ],
       "status": "stable",
       "pinned": false,
       "thumbnail": null,
@@ -233,7 +321,13 @@
       "url": "examples/hearts/index.html",
       "category": "game",
       "emoji": "❤️",
-      "tags": ["game", "poker", "扑克", "单机", "红心"],
+      "tags": [
+        "game",
+        "poker",
+        "扑克",
+        "单机",
+        "红心"
+      ],
       "status": "stable",
       "pinned": false,
       "thumbnail": null,
@@ -246,7 +340,13 @@
       "url": "examples/texas-holdem/index.html",
       "category": "game",
       "emoji": "🃏",
-      "tags": ["game", "poker", "德州", "单机", "8人"],
+      "tags": [
+        "game",
+        "poker",
+        "德州",
+        "单机",
+        "8人"
+      ],
       "status": "stable",
       "pinned": false,
       "thumbnail": null,
@@ -259,7 +359,16 @@
       "url": "examples/3d-shoot-game/index.html",
       "category": "game",
       "emoji": "🔫",
-      "tags": ["game", "3d", "threejs", "fps", "射击", "生存", "移动端", "触屏"],
+      "tags": [
+        "game",
+        "3d",
+        "threejs",
+        "fps",
+        "射击",
+        "生存",
+        "移动端",
+        "触屏"
+      ],
       "status": "stable",
       "pinned": false,
       "thumbnail": null,
@@ -272,7 +381,15 @@
       "url": "examples/solar-system-3d/index.html",
       "category": "experiment",
       "emoji": "☀️",
-      "tags": ["3d", "threejs", "solar-system", "太阳系", "行星", "开普勒", "可视化"],
+      "tags": [
+        "3d",
+        "threejs",
+        "solar-system",
+        "太阳系",
+        "行星",
+        "开普勒",
+        "可视化"
+      ],
       "status": "stable",
       "pinned": false,
       "thumbnail": null,
@@ -285,7 +402,16 @@
       "url": "examples/zuma/index.html",
       "category": "game",
       "emoji": "🐸",
-      "tags": ["game", "canvas", "祖玛", "zuma", "消除", "关卡", "无尽模式", "移动端"],
+      "tags": [
+        "game",
+        "canvas",
+        "祖玛",
+        "zuma",
+        "消除",
+        "关卡",
+        "无尽模式",
+        "移动端"
+      ],
       "status": "stable",
       "pinned": false,
       "thumbnail": null,
@@ -298,7 +424,16 @@
       "url": "examples/mahjong-3d/index.html",
       "category": "game",
       "emoji": "🀄",
-      "tags": ["game", "3d", "threejs", "mahjong", "麻将", "单机", "AI", "牌桌"],
+      "tags": [
+        "game",
+        "3d",
+        "threejs",
+        "mahjong",
+        "麻将",
+        "单机",
+        "AI",
+        "牌桌"
+      ],
       "status": "stable",
       "pinned": false,
       "thumbnail": null,
@@ -311,7 +446,16 @@
       "url": "examples/rubik-3d/index.html",
       "category": "game",
       "emoji": "🧩",
-      "tags": ["game", "3d", "threejs", "rubik", "魔方", "还原", "时间轴", "移动端"],
+      "tags": [
+        "game",
+        "3d",
+        "threejs",
+        "rubik",
+        "魔方",
+        "还原",
+        "时间轴",
+        "移动端"
+      ],
       "status": "stable",
       "pinned": false,
       "thumbnail": null,
@@ -324,7 +468,15 @@
       "url": "examples/tower-defense/index.html",
       "category": "game",
       "emoji": "🏰",
-      "tags": ["game","canvas","tower-defense","塔防","关卡","移动端","触控"],
+      "tags": [
+        "game",
+        "canvas",
+        "tower-defense",
+        "塔防",
+        "关卡",
+        "移动端",
+        "触控"
+      ],
       "status": "stable",
       "pinned": false,
       "thumbnail": null,
@@ -337,7 +489,13 @@
       "url": "examples/forbidden-city/index.html",
       "category": "game",
       "emoji": "🏯",
-      "tags": ["threejs","3d","mobile","故宫","触摸"],
+      "tags": [
+        "threejs",
+        "3d",
+        "mobile",
+        "故宫",
+        "触摸"
+      ],
       "status": "alpha",
       "pinned": false,
       "thumbnail": null,
@@ -350,7 +508,16 @@
       "url": "examples/ai-sphere-webgl/index.html",
       "category": "experiment",
       "emoji": "🔮",
-      "tags": ["webgl", "shader", "3d", "粒子", "动画", "球体", "AI", "移动端"],
+      "tags": [
+        "webgl",
+        "shader",
+        "3d",
+        "粒子",
+        "动画",
+        "球体",
+        "AI",
+        "移动端"
+      ],
       "status": "experimental",
       "pinned": false,
       "thumbnail": null,
@@ -363,7 +530,12 @@
       "url": "examples/file-manager/index.html",
       "category": "tool",
       "emoji": "📁",
-      "tags": ["文件","目录","预览","iOS"],
+      "tags": [
+        "文件",
+        "目录",
+        "预览",
+        "iOS"
+      ],
       "status": "stable",
       "pinned": true,
       "thumbnail": null,
@@ -376,7 +548,16 @@
       "url": "examples/pelican-bike-3d/index.html",
       "category": "experiment",
       "emoji": "🐦",
-      "tags": ["threejs","3d","demo","鹈鹕","海岸","动画","移动端","触控"],
+      "tags": [
+        "threejs",
+        "3d",
+        "demo",
+        "鹈鹕",
+        "海岸",
+        "动画",
+        "移动端",
+        "触控"
+      ],
       "status": "stable",
       "pinned": false,
       "thumbnail": null,
@@ -389,7 +570,16 @@
       "url": "examples/battle-city/index.html",
       "category": "game",
       "emoji": "🪖",
-      "tags": ["game","canvas","tank","battle-city","坦克大战","FC","复古","移动端"],
+      "tags": [
+        "game",
+        "canvas",
+        "tank",
+        "battle-city",
+        "坦克大战",
+        "FC",
+        "复古",
+        "移动端"
+      ],
       "status": "stable",
       "pinned": false,
       "thumbnail": null,
@@ -402,7 +592,12 @@
       "url": "examples/pvz/index.html",
       "category": "game",
       "emoji": "🌻",
-      "tags": ["game","canvas","tower-defense","pvz"],
+      "tags": [
+        "game",
+        "canvas",
+        "tower-defense",
+        "pvz"
+      ],
       "status": "experimental",
       "pinned": false,
       "thumbnail": null,
@@ -415,7 +610,14 @@
       "url": "examples/xiyouji-flyer/index.html",
       "category": "game",
       "emoji": "☁️",
-      "tags": ["game","canvas","亲子","西游记","棋盘","打印"],
+      "tags": [
+        "game",
+        "canvas",
+        "亲子",
+        "西游记",
+        "棋盘",
+        "打印"
+      ],
       "status": "stable",
       "pinned": false,
       "thumbnail": null,
@@ -428,7 +630,13 @@
       "url": "examples/tianlong-rpg/index.html",
       "category": "game",
       "emoji": "⚔️",
-      "tags": ["game","canvas","rpg","pixel","mobile"],
+      "tags": [
+        "game",
+        "canvas",
+        "rpg",
+        "pixel",
+        "mobile"
+      ],
       "status": "experimental",
       "pinned": false,
       "thumbnail": null,
@@ -441,12 +649,42 @@
       "url": "examples/offroad-rally-3d/index.html",
       "category": "game",
       "emoji": "🚙",
-      "tags": ["threejs", "3d", "racing", "越野", "赛车", "移动端", "触控", "手柄"],
+      "tags": [
+        "threejs",
+        "3d",
+        "racing",
+        "越野",
+        "赛车",
+        "移动端",
+        "触控",
+        "手柄"
+      ],
       "status": "experimental",
       "pinned": false,
       "thumbnail": null,
       "createdAt": "2026-12-22 23:13:38",
       "updatedAt": "2026-12-22 23:36:00"
+    },
+    {
+      "title": "Skyflight · 四季自由飞行",
+      "description": "Three.js 6 km 自由飞行：雪山大河、城市乡镇、春夏秋冬四季实时切换，12 个光环航线计圈；键鼠 / 触屏摇杆 / 手柄三操控，免编译静态部署。",
+      "url": "examples/skyflight/index.html",
+      "category": "game",
+      "emoji": "🛩️",
+      "tags": [
+        "threejs",
+        "3d",
+        "flight",
+        "四季",
+        "gamepad",
+        "移动端",
+        "触控"
+      ],
+      "status": "stable",
+      "pinned": false,
+      "thumbnail": null,
+      "createdAt": "2026-12-27 19:57:00",
+      "updatedAt": "2026-12-27 19:57:00"
     }
   ]
 }

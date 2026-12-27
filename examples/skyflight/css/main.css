@@ -1,0 +1,52 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #0a1220; }
+  body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif; color: #eaf2fa; }
+  #c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  .panel { background: rgba(10, 20, 34, 0.55); backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; }
+  #hud { position: fixed; inset: 0; pointer-events: none; }
+  #stats { position: absolute; top: 14px; left: 14px; padding: 8px 14px; font-size: 14px; letter-spacing: 0.5px; }
+  #stats b { font-size: 20px; color: #ffd479; font-variant-numeric: tabular-nums; }
+  #right { position: absolute; top: 14px; right: 14px; padding: 8px 14px; text-align: right; font-size: 14px; }
+  #seasonName { font-size: 22px; font-weight: 700; color: #ffd479; }
+  #rings, #timer { font-variant-numeric: tabular-nums; margin-top: 2px; }
+  #compass { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); width: 260px; height: 34px; overflow: hidden; }
+  #compassStrip { position: absolute; top: 0; left: 0; height: 100%; width: 1440px; will-change: transform; }
+  .tick { position: absolute; top: 6px; width: 1px; height: 8px; background: rgba(255, 255, 255, 0.45); }
+  .tick.major { width: 2px; height: 12px; background: rgba(255, 255, 255, 0.9); }
+  .tick-label { position: absolute; top: 17px; width: 40px; margin-left: -20px; text-align: center; font-size: 11px; color: rgba(255, 255, 255, 0.9); }
+  #compassNeedle { position: absolute; left: 50%; top: 0; width: 2px; height: 12px; margin-left: -1px; background: #ffd479; }
+  #help { position: absolute; bottom: 14px; left: 14px; padding: 8px 14px; font-size: 12.5px; line-height: 1.9; color: #cfe0ef; }
+  #help kbd { display: inline-block; min-width: 20px; text-align: center; padding: 1px 5px; margin: 0 2px; border: 1px solid rgba(255,255,255,0.35); border-radius: 4px; font-family: inherit; font-size: 11.5px; background: rgba(255,255,255,0.08); }
+  .overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(6, 12, 22, 0.72); backdrop-filter: blur(4px); z-index: 10; }
+  .card { max-width: 560px; width: calc(100% - 48px); padding: 34px 38px; text-align: center; }
+  .card h1 { font-size: 30px; letter-spacing: 2px; margin-bottom: 6px; }
+  .card h1 span { color: #ffd479; }
+  .card .sub { color: #9fb6ca; font-size: 14px; margin-bottom: 20px; }
+  .ctrls { text-align: left; font-size: 13.5px; line-height: 2.1; color: #cfe0ef; margin: 0 auto 18px; display: inline-block; }
+  .ctrls kbd { display: inline-block; min-width: 22px; text-align: center; padding: 1px 6px; margin-right: 6px; border: 1px solid rgba(255,255,255,0.35); border-radius: 4px; font-size: 12px; background: rgba(255,255,255,0.08); }
+  .btn { pointer-events: auto; cursor: pointer; border: none; border-radius: 8px; padding: 12px 42px; font-size: 17px; font-weight: 700; letter-spacing: 3px; color: #201603; background: linear-gradient(180deg, #ffd479, #f0a93a); box-shadow: 0 4px 18px rgba(240, 169, 58, 0.35); }
+  .btn:hover { filter: brightness(1.08); }
+  #overlayBest { margin-top: 14px; font-size: 13px; color: #9fb6ca; }
+  #overlayStats { margin-top: 4px; font-size: 12px; color: #6d8296; }
+  #pause, #done { cursor: pointer; }
+  #done .time { font-size: 40px; font-weight: 700; color: #ffd479; margin: 10px 0 2px; font-variant-numeric: tabular-nums; }
+  #done .best { font-size: 14px; color: #9fb6ca; margin-bottom: 22px; }
+  #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #0a1220; z-index: 20; }
+  #loadingText { font-size: 15px; color: #9fb6ca; letter-spacing: 2px; }
+  [hidden] { display: none !important; }
+  #mobile-controls { display: none; }
+  @media (max-width: 700px), (pointer: coarse) {
+    body.walking #mobile-controls { display: block; position: fixed; inset: 0; z-index: 6; pointer-events: none; }
+    #joystick { position: absolute; left: calc(20px + env(safe-area-inset-left)); bottom: calc(24px + env(safe-area-inset-bottom)); width: 116px; height: 116px; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 50%; background: rgba(10, 20, 34, 0.4); backdrop-filter: blur(8px); touch-action: none; pointer-events: auto; }
+    #joystick-knob { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: rgba(255, 212, 121, 0.67); border: 1px solid rgba(244, 241, 232, 0.53); box-shadow: 0 4px 18px rgba(0, 0, 0, 0.27); pointer-events: none; }
+    #mobile-actions { position: absolute; right: calc(20px + env(safe-area-inset-right)); bottom: calc(24px + env(safe-area-inset-bottom)); display: flex; gap: 12px; pointer-events: auto; }
+    #mobile-actions { max-width: 216px; flex-wrap: wrap; justify-content: flex-end; row-gap: 10px; }
+    #mobile-actions button { width: 64px; height: 56px; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 50%; background: rgba(10, 20, 34, 0.73); color: #eaf2fa; font-size: 12px; touch-action: none; }
+    #mobile-actions button.active { background: #ffd479; color: #201603; }
+    #help { display: none; }
+    #compass { width: 150px; }
+    #stats { font-size: 12px; padding: 6px 10px; }
+    #stats b { font-size: 16px; }
+  }
+  .site-back { position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 7; font-size: 12px; color: #9fb6ca; text-decoration: none; background: rgba(10, 20, 34, 0.55); border: 1px solid rgba(255, 255, 255, 0.14); padding: 4px 14px; border-radius: 8px; }
+  .site-back:hover { color: #eaf2fa; }
