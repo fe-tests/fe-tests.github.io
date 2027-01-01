@@ -503,28 +503,6 @@
       "updatedAt": "2026-11-11 21:40:00"
     },
     {
-      "title": "AI 球形算力场",
-      "description": "WebGL 手写渲染管线复刻「AI 模型疯狂计算中」：网络球匀速自转 + 体积粒子立体运动 + 辉光后处理。",
-      "url": "examples/ai-sphere-webgl/index.html",
-      "category": "experiment",
-      "emoji": "🔮",
-      "tags": [
-        "webgl",
-        "shader",
-        "3d",
-        "粒子",
-        "动画",
-        "球体",
-        "AI",
-        "移动端"
-      ],
-      "status": "experimental",
-      "pinned": false,
-      "thumbnail": null,
-      "createdAt": "2026-11-13 20:06:44",
-      "updatedAt": "2026-11-13 20:28:27"
-    },
-    {
       "title": "资源管理器",
       "description": "浏览站点目录树：目录导航、源码/文档/图片/音频预览（只读）",
       "url": "examples/file-manager/index.html",
@@ -623,47 +601,6 @@
       "thumbnail": null,
       "createdAt": "2026-12-20 18:04:57",
       "updatedAt": "2026-12-20 19:44:00"
-    },
-    {
-      "title": "天龙八部 · 像素江湖",
-      "description": "2.5D 像素单机 RPG：三主角任选，无量山·少林·聚贤庄历练，回合制战斗与内功招式成长，移动端友好",
-      "url": "examples/tianlong-rpg/index.html",
-      "category": "game",
-      "emoji": "⚔️",
-      "tags": [
-        "game",
-        "canvas",
-        "rpg",
-        "pixel",
-        "mobile"
-      ],
-      "status": "experimental",
-      "pinned": false,
-      "thumbnail": null,
-      "createdAt": "2026-12-21 21:37:57",
-      "updatedAt": "2026-12-21 21:37:57"
-    },
-    {
-      "title": "3D 四驱越野拉力",
-      "description": "Three.js 实景四驱越野拉力：沙漠戈壁、森林草地、城市公路三场景，CC0 实拍 PBR 贴图 + 程序化地形，检查点计时圈速，键鼠触屏双操控。",
-      "url": "examples/offroad-rally-3d/index.html",
-      "category": "game",
-      "emoji": "🚙",
-      "tags": [
-        "threejs",
-        "3d",
-        "racing",
-        "越野",
-        "赛车",
-        "移动端",
-        "触控",
-        "手柄"
-      ],
-      "status": "experimental",
-      "pinned": false,
-      "thumbnail": null,
-      "createdAt": "2026-12-22 23:13:38",
-      "updatedAt": "2026-12-22 23:36:00"
     },
     {
       "title": "Skyflight · 四季自由飞行",
